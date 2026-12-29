@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Tiny Nature NE Pro — Offline Field Guide</title>
-
-  <meta name="theme-color" content="#15422c">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NE Nature Pro</title>
+  <meta name="theme-color" content="#e6ece8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="NE Nature Pro">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -16,198 +15,148 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <img class="brand-icon" src="./icons/icon-180.png" alt="Tiny Nature NE Pro">
-        <div>
-          <h1>NE Nature Pro</h1>
-          <p class="sub" id="header-sub">Loading 1,450+ offline species…</p>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <div id="offline-pill" class="status-pill" role="status" aria-live="polite">Checking…</div>
-        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Daylight Trail Mode" aria-label="Toggle Daylight Trail Mode">☀️</button>
-      </div>
-    </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10H3V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-photos" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9" r="1.3"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C3 10 9 4 20 4c1 10-4 17-13 14"/><path d="M4 21c2-6 6-9 11-11"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h13M9 8h6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+  </svg>
+
+  <header class="top">
+    <h1 id="screen-title">Identify</h1>
+    <span id="offline-pill" class="offline" role="status">Checking</span>
+    <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
   </header>
 
-  <main class="app-main">
-    <!-- ==================== TAB 1: IDENTIFY ==================== -->
-    <section id="tab-identify" class="tab-panel active">
-      <div id="ios-hint" class="ios-hint">
-        <strong>iPhone Offline Setup:</strong> Tap <strong>Share → Add to Home Screen</strong>, then open from your Home Screen once while online until the pill reads <strong>Ready Offline ✓</strong>.
-      </div>
-
-      <div class="safety-banner" role="alert">
-        <strong>Foraging Safety Warning:</strong> Never eat wild plants or mushrooms based on AI output. Deadly lookalikes exist. Always verify with an expert and printed field guide.
-      </div>
-
-      <div class="card">
-        <div class="segment" role="tablist" aria-label="AI Engine Mode">
-          <button class="seg-btn active" data-engine="hybrid" type="button">Hybrid Auto</button>
-          <button class="seg-btn" data-engine="ne" type="button">NE Trail</button>
-          <button class="seg-btn" data-engine="global" type="button">Global (1,081)</button>
+  <main>
+    <!-- Identify -->
+    <section id="tab-identify" class="panel">
+      <div id="view-start">
+        <p id="install-hint" class="hint" hidden>To use this without signal, tap Share, then <strong>Add to Home Screen</strong>. Open it once while online and wait for “Works offline”.</p>
+        <div class="finder">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <h2 id="start-title">What did you find?</h2>
+          <p id="start-text">Fill the frame with one leaf, flower or cap.</p>
         </div>
-
-        <div id="angle-banner" class="angle-banner" hidden>
-          <span id="angle-banner-text">Adding extra angle — pick Camera or Photo Library</span>
-          <button id="btn-cancel-extra" class="btn btn-secondary btn-xs" type="button">Cancel</button>
-        </div>
-
-        <div class="action-grid">
-          <button id="btn-camera" class="btn btn-primary" type="button">📷 Take Photo</button>
-          <button id="btn-gallery" class="btn btn-secondary" type="button">🖼️ Photo Library</button>
-        </div>
-
-        <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
-        <input id="gallery-input" type="file" accept="image/*" hidden>
-
-        <!-- Retina Interactive Crop & Zoom Studio -->
-        <div id="cropper-panel" class="cropper-panel" hidden>
-          <div class="cropper-head">
-            <span>Drag & zoom onto the leaf, flower, or cap</span>
-            <button id="btn-crop-reset" class="btn btn-secondary btn-xs" type="button">Reset</button>
-          </div>
-          <div id="cropper-stage" class="cropper-stage">
-            <canvas id="crop-canvas" width="340" height="340"></canvas>
-            <div class="crop-grid"></div>
-          </div>
-          <div class="zoom-row">
-            <span>Zoom</span>
-            <input id="zoom-slider" type="range" min="1" max="4" step="0.05" value="1">
-            <span id="zoom-label">1.0×</span>
-          </div>
-          <div class="zoom-presets">
-            <button class="btn btn-secondary btn-xs zoom-preset" data-zoom="1" type="button">1×</button>
-            <button class="btn btn-secondary btn-xs zoom-preset" data-zoom="2" type="button">2×</button>
-            <button class="btn btn-secondary btn-xs zoom-preset" data-zoom="3" type="button">3×</button>
-          </div>
-          <div class="action-grid">
-            <button id="btn-crop-cancel" class="btn btn-secondary" type="button">Cancel</button>
-            <button id="btn-crop-confirm" class="btn btn-primary" type="button">Identify Crop</button>
-          </div>
-        </div>
-
-        <!-- Multi-Angle Voting Strip -->
-        <div id="angles-wrap" hidden>
-          <div class="angles-header">
-            <span id="angles-label">1 angle captured</span>
-            <button id="btn-new-id" class="btn btn-secondary btn-xs" type="button">New ID</button>
-          </div>
-          <div class="angles-strip" id="angles-strip"></div>
-        </div>
-
-        <div id="runtime-msg" class="runtime-msg" aria-live="polite">Loading offline species catalog…</div>
-      </div>
-
-      <!-- Results Card -->
-      <div id="results-card" class="card" hidden>
-        <div class="results-header">
-          <h2 id="results-title">Top Matches</h2>
-          <span id="latency-tag" class="meta-tag"></span>
-        </div>
-
-        <div id="genus-card" class="genus-card" hidden></div>
-        <div id="unknown-box" class="unknown-box" hidden></div>
-        <div id="candidates-list"></div>
-        <p class="meta-tag" style="margin:8px 0 0;">Tap any match to inspect details or compare genus lookalikes offline.</p>
-
-        <div class="result-footer-actions">
-          <button id="btn-add-angle" class="btn btn-secondary btn-sm" style="flex:1" type="button">+ Add Angle</button>
-          <button id="btn-save-sighting" class="btn btn-primary btn-sm" style="flex:1" type="button">★ Save Sighting</button>
-        </div>
-
-        <div id="save-drawer" hidden>
-          <input id="sighting-note-input" class="note-input" type="text" placeholder="Optional trail note (e.g., hemlock hollow, oak trunk)…">
-          <div class="result-footer-actions">
-            <button id="btn-gps-tag" class="btn btn-secondary btn-sm" type="button">📍 Add GPS</button>
-            <button id="btn-confirm-save" class="btn btn-primary btn-sm" style="flex:1" type="button">Save to Offline Log</button>
-          </div>
-          <div id="gps-status" class="meta-tag" style="margin-top:6px;"></div>
+        <button id="btn-camera" class="btn primary big" type="button"><svg><use href="#i-camera"/></svg>Take a photo</button>
+        <button id="btn-gallery" class="btn big" type="button"><svg><use href="#i-photos"/></svg>Choose a photo</button>
+        <button id="btn-cancel-extra" class="btn quiet" type="button" hidden>Back to the result</button>
+        <p class="note"><strong>Never eat a wild plant or mushroom because this app named it.</strong> Deadly lookalikes exist, and it can be wrong.</p>
+        <div id="recent" hidden>
+          <h3>Recent finds</h3>
+          <div id="recent-strip" class="recent-strip"></div>
         </div>
       </div>
+
+      <div id="view-crop" hidden>
+        <p class="lead">Drag and pinch until the plant or mushroom fills the frame.</p>
+        <div id="cropper-stage" class="stage">
+          <canvas id="crop-canvas" width="680" height="680" role="img" aria-label="Photo being cropped"></canvas>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        </div>
+        <label class="zoom" for="zoom-slider">Zoom <input id="zoom-slider" type="range" min="1" max="6" step="0.05" value="1"></label>
+        <button id="btn-crop-confirm" class="btn primary big" type="button">Identify</button>
+        <button id="btn-crop-cancel" class="btn quiet" type="button">Cancel</button>
+      </div>
+
+      <div id="view-result" hidden>
+        <div class="shot"><img id="result-photo" alt="Your photo"></div>
+        <div class="shots" id="angles-strip"></div>
+        <div id="result-main" aria-live="polite"></div>
+        <div id="result-actions" class="pair">
+          <button id="btn-save-sighting" class="btn primary" type="button">Save to journal</button>
+          <button id="btn-new-id" class="btn" type="button">New photo</button>
+        </div>
+        <div id="result-others"></div>
+        <p class="note"><strong>No warning shown doesn’t mean it’s safe.</strong> Many poisonous species aren’t in this app. <button class="link" id="btn-missing" type="button">See which ones</button></p>
+      </div>
+      <p id="runtime-msg" class="status" role="status"></p>
+      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gallery-input" type="file" accept="image/*" hidden>
     </section>
 
-    <!-- ==================== TAB 2: FIELD GUIDE ==================== -->
-    <section id="tab-guide" class="tab-panel">
-      <div class="card">
-        <input id="guide-search" class="search-input" type="search" placeholder="Search 1,450+ species, common name, genus, family…">
-        <div class="filter-chips" id="guide-filters">
-          <button class="chip active" data-filter="all" type="button">All</button>
-          <button class="chip" data-filter="ne" type="button">NE Regional</button>
-          <button class="chip" data-filter="plant" type="button">Plants</button>
-          <button class="chip" data-filter="mushroom" type="button">Mushrooms</button>
-          <button class="chip" data-filter="toxic" type="button">Toxic / Caution</button>
-          <button class="chip" data-filter="global" type="button">Global Flora</button>
-        </div>
-        <div id="guide-count" class="meta-tag" style="margin-bottom:8px;"></div>
-        <div id="guide-list" class="guide-list"></div>
-        <button id="btn-guide-more" class="btn btn-secondary btn-full btn-sm" style="margin-top:10px;" type="button" hidden>Load More Species</button>
+    <!-- Field guide -->
+    <section id="tab-guide" class="panel" hidden>
+      <div class="search"><svg><use href="#i-search"/></svg><input id="guide-search" type="search" aria-label="Search species" placeholder="Name, genus or family" autocomplete="off"></div>
+      <div class="chips" id="guide-filters" role="group" aria-label="Filter species">
+        <button class="chip" data-filter="ne" aria-pressed="true" type="button">Northeast</button>
+        <button class="chip" data-filter="plant" aria-pressed="false" type="button">Plants</button>
+        <button class="chip" data-filter="mushroom" aria-pressed="false" type="button">Mushrooms</button>
+        <button class="chip" data-filter="toxic" aria-pressed="false" type="button">Has a warning</button>
+        <button class="chip" data-filter="all" aria-pressed="false" type="button">Everything</button>
       </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong style="font-size:0.88rem;">Offline Diagnostics & Cache Health</strong>
-          <span id="diag-meta" class="meta-tag"></span>
-        </div>
-        <div id="cache-health-msg" class="meta-tag" style="margin:6px 0 10px;">Checking offline cache…</div>
-        <div class="action-grid" style="margin-bottom:8px;">
-          <button id="btn-qa" class="btn btn-secondary btn-sm" type="button">Run Parity Self-Test</button>
-          <button id="btn-sw-update" class="btn btn-secondary btn-sm" type="button">Check App Update</button>
-        </div>
-        <div id="qa-box" class="qa-box" aria-live="polite"></div>
-      </div>
+      <p id="guide-count" class="count" role="status"></p>
+      <div id="guide-list" class="rows"></div>
+      <button id="btn-guide-more" class="btn" type="button" hidden>Show more</button>
     </section>
 
-    <!-- ==================== TAB 3: SIGHTINGS LOG ==================== -->
-    <section id="tab-sightings" class="tab-panel">
-      <div class="card">
-        <div class="results-header">
-          <h2>Offline Sightings Journal</h2>
-          <button id="btn-export-log" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
-        </div>
-        <p class="meta-tag" style="margin:0 0 10px;">
-          Stored 100% privately on this device via IndexedDB — works in Airplane Mode.
-        </p>
-        <div id="sightings-list"></div>
-      </div>
+    <!-- Journal -->
+    <section id="tab-journal" class="panel" hidden>
+      <div class="bar"><p id="journal-count" class="count"></p><button id="btn-export-log" class="btn small" type="button">Export spreadsheet</button></div>
+      <div id="sightings-list" class="rows"></div>
     </section>
   </main>
 
-  <!-- Offline Species Detail Modal Sheet -->
-  <div id="species-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <h3 id="modal-title"></h3>
-          <div id="modal-sci" class="meta-tag" style="font-style:italic;margin-top:2px;"></div>
-        </div>
-        <button id="btn-modal-close" class="icon-btn" type="button" aria-label="Close">✕</button>
-      </div>
-      <div id="modal-caution" class="caution-note" hidden></div>
-      <div id="modal-rows" class="modal-rows"></div>
-      <button id="btn-modal-genus" class="btn btn-primary btn-full btn-sm" type="button">Compare Lookalikes in This Genus</button>
-    </div>
-  </div>
-
-  <!-- Native Bottom Tab Bar -->
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="identify" type="button">
-        <span class="nav-ico">📷</span><span>Identify</span>
-      </button>
-      <button class="nav-btn" data-tab="guide" type="button">
-        <span class="nav-ico">🌿</span><span>Field Guide</span>
-      </button>
-      <button class="nav-btn" data-tab="sightings" type="button">
-        <span class="nav-ico">📓</span><span id="nav-sightings-label">Sightings</span>
-      </button>
-    </div>
+  <nav aria-label="Main">
+    <button class="nav-btn" data-tab="identify" type="button" aria-current="page"><svg><use href="#i-camera"/></svg>Identify</button>
+    <button class="nav-btn" data-tab="guide" type="button"><svg><use href="#i-leaf"/></svg>Field guide</button>
+    <button class="nav-btn" data-tab="journal" type="button"><svg><use href="#i-book"/></svg>Journal</button>
   </nav>
 
-  <canvas id="preprocess-canvas" width="192" height="192" hidden></canvas>
+  <dialog id="sheet-species" aria-labelledby="species-title">
+    <div class="sheet-head"><div><h2 id="species-title"></h2><p id="species-sci" class="sci"></p></div><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div id="species-body"></div>
+    <button id="btn-use-species" class="btn primary big" type="button" hidden>This is what I found</button>
+    <button id="btn-species-genus" class="btn big" type="button"></button>
+  </dialog>
+
+  <dialog id="sheet-save" aria-labelledby="save-title">
+    <form method="dialog" id="save-form">
+      <div class="sheet-head"><h2 id="save-title">Save to journal</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <label class="field" for="save-name">Name<input id="save-name" type="text" list="species-names" autocomplete="off"></label>
+      <datalist id="species-names"></datalist>
+      <label class="check"><input id="save-confirmed" type="checkbox"> I checked this with a field guide or an expert</label>
+      <label class="field" for="save-note">Note<textarea id="save-note" rows="3"></textarea></label>
+      <div class="place"><button id="btn-gps-tag" class="btn small" type="button"><svg><use href="#i-pin"/></svg>Add location</button><span id="gps-status" class="count" role="status"></span></div>
+      <button id="btn-confirm-save" class="btn primary big" type="submit">Save to journal</button>
+      <button id="btn-delete" class="btn quiet danger" type="button" hidden>Delete from journal</button>
+      <p id="save-error" class="error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="sheet-settings" aria-labelledby="settings-title">
+    <div class="sheet-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <fieldset id="engine-set"><legend>Look among</legend>
+      <label class="check"><input type="radio" name="engine" value="hybrid" checked> Northeast first, then worldwide plants</label>
+      <label class="check"><input type="radio" name="engine" value="ne"> Northeast plants and mushrooms only</label>
+      <label class="check"><input type="radio" name="engine" value="global"> Worldwide plants only (no mushrooms)</label>
+    </fieldset>
+    <fieldset id="theme-set"><legend>Appearance</legend>
+      <label class="check"><input type="radio" name="theme" value="auto" checked> Match my phone</label>
+      <label class="check"><input type="radio" name="theme" value="light"> Light, best in sun</label>
+      <label class="check"><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+    <h3>Accuracy</h3><p id="accuracy-text"></p>
+    <h3 id="missing-title">Poisonous species this app can’t recognize</h3><p id="missing-text"></p>
+    <h3>Journal backup</h3>
+    <p>Your journal is stored only on this device. Save a copy now and then.</p>
+    <div class="pair"><button id="btn-backup" class="btn small" type="button">Save a copy</button><button id="btn-restore" class="btn small" type="button">Restore a copy</button></div>
+    <input id="restore-input" type="file" accept="application/json,.json" hidden><p id="backup-msg" class="count" role="status"></p>
+    <h3>Offline copy</h3><p id="cache-health-msg"></p>
+    <div class="pair"><button id="btn-sw-update" class="btn small" type="button">Check for update</button><button id="btn-qa" class="btn small" type="button">Test recognition</button></div>
+    <div id="qa-box" class="qa" role="status" hidden></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-btn" type="button" hidden></button></div>
+  <canvas id="preprocess-canvas" width="224" height="224" hidden></canvas>
   <script src="./vendor/ort.wasm.min.js"></script>
+  <script src="./core.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

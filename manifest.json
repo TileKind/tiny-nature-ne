@@ -1,13 +1,13 @@
 {
-  "name": "Tiny Nature NE Pro \u2014 Offline Field Guide",
+  "name": "NE Nature Pro",
   "short_name": "NE Nature Pro",
-  "description": "100% offline 1,450+ species Northeast USA & Global plant and mushroom field guide.",
+  "description": "Identify Northeast plants and mushrooms without signal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0d1511",
-  "theme_color": "#15422c",
+  "background_color": "#e6ece8",
+  "theme_color": "#e6ece8",
   "icons": [
     {
       "src": "./icons/icon-192.png",
