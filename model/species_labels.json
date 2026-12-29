@@ -1,0 +1,141 @@
+{
+  "app_name": "Tiny Nature NE",
+  "region_name": "Northeast USA (ME, NH, VT, MA, RI, CT, NY, NJ, PA)",
+  "build_id": "25b5dbbe",
+  "ort_web_version": "1.22.0",
+  "quantization_mode": "static_qdq_int8",
+  "model_size_mb": 1.88,
+  "input_size": 160,
+  "resize_short_side": 184,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "confidence_threshold": 0.7,
+  "benchmark": {
+    "val_images": 240,
+    "top1_accuracy_pct": 18.75,
+    "top3_accuracy_pct": 42.5,
+    "avg_cpu_latency_ms": 5.17
+  },
+  "classes": [
+    {
+      "index": 0,
+      "scientific_name": "Acer saccharum",
+      "common_name": "Sugar Maple",
+      "category": "Tree",
+      "caution": ""
+    },
+    {
+      "index": 1,
+      "scientific_name": "Betula papyrifera",
+      "common_name": "Paper Birch",
+      "category": "Tree",
+      "caution": ""
+    },
+    {
+      "index": 2,
+      "scientific_name": "Pinus strobus",
+      "common_name": "Eastern White Pine",
+      "category": "Tree",
+      "caution": ""
+    },
+    {
+      "index": 3,
+      "scientific_name": "Quercus rubra",
+      "common_name": "Northern Red Oak",
+      "category": "Tree",
+      "caution": ""
+    },
+    {
+      "index": 4,
+      "scientific_name": "Trillium grandiflorum",
+      "common_name": "White Trillium",
+      "category": "Wildflower",
+      "caution": ""
+    },
+    {
+      "index": 5,
+      "scientific_name": "Asclepias syriaca",
+      "common_name": "Common Milkweed",
+      "category": "Wildflower",
+      "caution": ""
+    },
+    {
+      "index": 6,
+      "scientific_name": "Cypripedium acaule",
+      "common_name": "Pink Lady's Slipper",
+      "category": "Wildflower",
+      "caution": ""
+    },
+    {
+      "index": 7,
+      "scientific_name": "Aquilegia canadensis",
+      "common_name": "Wild Columbine",
+      "category": "Wildflower",
+      "caution": ""
+    },
+    {
+      "index": 8,
+      "scientific_name": "Cantharellus lateritius",
+      "common_name": "Smooth Chanterelle",
+      "category": "Mushroom",
+      "caution": ""
+    },
+    {
+      "index": 9,
+      "scientific_name": "Omphalotus illudens",
+      "common_name": "Eastern Jack-o'-Lantern",
+      "category": "Mushroom",
+      "caution": "TOXIC \u2014 Often confused with chanterelles or chicken of the woods. Causes severe gastrointestinal illness."
+    },
+    {
+      "index": 10,
+      "scientific_name": "Laetiporus sulphureus",
+      "common_name": "Chicken of the Woods",
+      "category": "Mushroom",
+      "caution": ""
+    },
+    {
+      "index": 11,
+      "scientific_name": "Trametes versicolor",
+      "common_name": "Turkey Tail",
+      "category": "Mushroom",
+      "caution": ""
+    }
+  ],
+  "qa_reference": {
+    "image_path": "./model/qa_sample.jpg",
+    "true_class_index": 2,
+    "expected_class_index": 2,
+    "expected_scientific_name": "Pinus strobus",
+    "expected_common_name": "Eastern White Pine",
+    "expected_probability": 0.7147,
+    "top3_python": [
+      {
+        "index": 2,
+        "scientific_name": "Pinus strobus",
+        "common_name": "Eastern White Pine",
+        "probability": 0.7147
+      },
+      {
+        "index": 1,
+        "scientific_name": "Betula papyrifera",
+        "common_name": "Paper Birch",
+        "probability": 0.0467
+      },
+      {
+        "index": 9,
+        "scientific_name": "Omphalotus illudens",
+        "common_name": "Eastern Jack-o'-Lantern",
+        "probability": 0.0398
+      }
+    ]
+  }
+}

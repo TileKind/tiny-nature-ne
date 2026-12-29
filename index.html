@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tiny Nature NE — Offline Field ID</title>
+
+  <!-- iOS & Cross-Platform PWA Meta Tags -->
+  <meta name="theme-color" content="#163e2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NE Nature ID">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="./icons/icon-180.png" alt="Tiny Nature NE icon">
+        <div>
+          <h1>Tiny Nature NE</h1>
+          <p class="subtitle" id="region-subtitle">Northeast USA · 100% On-Device AI</p>
+        </div>
+      </div>
+      <div id="offline-pill" class="status-pill" role="status" aria-live="polite">Checking Offline…</div>
+    </header>
+
+    <div id="ios-hint" class="ios-hint">
+      <strong>iPhone / iPad Tip:</strong> Tap <strong>Share → Add to Home Screen</strong>, then open the Home Screen icon once while online until the status pill reads <strong>Ready Offline ✓</strong>.
+    </div>
+
+    <div class="safety-banner" role="alert">
+      <strong>Foraging Safety Warning:</strong> Never eat wild plants or mushrooms based on AI output. Toxic lookalikes (such as Eastern Jack-o'-Lantern) can cause severe poisoning. Always verify with a qualified local expert and field guide.
+    </div>
+
+    <section class="card">
+      <div class="action-grid">
+        <button id="btn-camera" class="btn btn-primary" type="button">Take Photo</button>
+        <button id="btn-gallery" class="btn btn-secondary" type="button">Photo Library</button>
+      </div>
+
+      <!-- Native camera & photo library inputs (avoids getUserMedia RAM overhead on iOS) -->
+      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gallery-input" type="file" accept="image/*" hidden>
+
+      <div id="preview-wrap" class="preview-wrap">
+        <img id="preview-img" alt="Selected trail photo preview">
+      </div>
+      <div id="runtime-msg" class="runtime-msg" aria-live="polite">Loading species metadata…</div>
+    </section>
+
+    <section id="results-card" class="card" hidden>
+      <div class="results-header">
+        <h2>Top-3 Matches</h2>
+        <span id="latency-tag" class="latency-tag"></span>
+      </div>
+      <div id="unknown-box" class="unknown-box" hidden>
+        <strong>Unknown / Low Confidence</strong>
+        Top match is below the 70% threshold. This species may not be in the 12-species Northeast model, or try a closer, well-lit photo.
+      </div>
+      <div id="candidates-list"></div>
+    </section>
+
+    <section class="card">
+      <details class="species-drawer">
+        <summary id="species-drawer-summary">Supported Species (12 Northeast USA)</summary>
+        <ul id="species-list" class="species-list"></ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <button id="btn-qa" class="btn btn-ghost" type="button">Run Offline Self-Test (Parity Check)</button>
+      <div id="qa-box" class="qa-box" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer-meta" id="footer-meta">
+      Pure WASM · 160×160 MobileNetV3-Small INT8 · Zero External Requests
+    </footer>
+  </main>
+
+  <!-- Hidden 160x160 preprocessing canvas -->
+  <canvas id="preprocess-canvas" width="160" height="160" hidden></canvas>
+
+  <!-- Pure WASM ONNX Runtime Web (bundled locally, zero CDN calls) -->
+  <script src="./vendor/ort.wasm.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
