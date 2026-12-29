@@ -3,89 +3,210 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Tiny Nature NE — Offline Field ID</title>
+  <title>Tiny Nature NE Pro — Offline Field Guide</title>
 
-  <!-- iOS & Cross-Platform PWA Meta Tags -->
-  <meta name="theme-color" content="#163e2a">
+  <meta name="theme-color" content="#15422c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="NE Nature ID">
+  <meta name="apple-mobile-web-app-title" content="NE Nature Pro">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="header">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <img class="brand-icon" src="./icons/icon-180.png" alt="Tiny Nature NE icon">
+        <img class="brand-icon" src="./icons/icon-180.png" alt="Tiny Nature NE Pro">
         <div>
-          <h1>Tiny Nature NE</h1>
-          <p class="subtitle" id="region-subtitle">Northeast USA · 100% On-Device AI</p>
+          <h1>NE Nature Pro</h1>
+          <p class="sub" id="header-sub">Loading 1,450+ offline species…</p>
         </div>
       </div>
-      <div id="offline-pill" class="status-pill" role="status" aria-live="polite">Checking Offline…</div>
-    </header>
-
-    <div id="ios-hint" class="ios-hint">
-      <strong>iPhone / iPad Tip:</strong> Tap <strong>Share → Add to Home Screen</strong>, then open the Home Screen icon once while online until the status pill reads <strong>Ready Offline ✓</strong>.
+      <div class="topbar-actions">
+        <div id="offline-pill" class="status-pill" role="status" aria-live="polite">Checking…</div>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Daylight Trail Mode" aria-label="Toggle Daylight Trail Mode">☀️</button>
+      </div>
     </div>
+  </header>
 
-    <div class="safety-banner" role="alert">
-      <strong>Foraging Safety Warning:</strong> Never eat wild plants or mushrooms based on AI output. Toxic lookalikes (such as Eastern Jack-o'-Lantern) can cause severe poisoning. Always verify with a qualified local expert and field guide.
-    </div>
-
-    <section class="card">
-      <div class="action-grid">
-        <button id="btn-camera" class="btn btn-primary" type="button">Take Photo</button>
-        <button id="btn-gallery" class="btn btn-secondary" type="button">Photo Library</button>
+  <main class="app-main">
+    <!-- ==================== TAB 1: IDENTIFY ==================== -->
+    <section id="tab-identify" class="tab-panel active">
+      <div id="ios-hint" class="ios-hint">
+        <strong>iPhone Offline Setup:</strong> Tap <strong>Share → Add to Home Screen</strong>, then open from your Home Screen once while online until the pill reads <strong>Ready Offline ✓</strong>.
       </div>
 
-      <!-- Native camera & photo library inputs (avoids getUserMedia RAM overhead on iOS) -->
-      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
-      <input id="gallery-input" type="file" accept="image/*" hidden>
-
-      <div id="preview-wrap" class="preview-wrap">
-        <img id="preview-img" alt="Selected trail photo preview">
+      <div class="safety-banner" role="alert">
+        <strong>Foraging Safety Warning:</strong> Never eat wild plants or mushrooms based on AI output. Deadly lookalikes exist. Always verify with an expert and printed field guide.
       </div>
-      <div id="runtime-msg" class="runtime-msg" aria-live="polite">Loading species metadata…</div>
-    </section>
 
-    <section id="results-card" class="card" hidden>
-      <div class="results-header">
-        <h2>Top-3 Matches</h2>
-        <span id="latency-tag" class="latency-tag"></span>
+      <div class="card">
+        <div class="segment" role="tablist" aria-label="AI Engine Mode">
+          <button class="seg-btn active" data-engine="hybrid" type="button">Hybrid Auto</button>
+          <button class="seg-btn" data-engine="ne" type="button">NE Trail</button>
+          <button class="seg-btn" data-engine="global" type="button">Global (1,081)</button>
+        </div>
+
+        <div id="angle-banner" class="angle-banner" hidden>
+          <span id="angle-banner-text">Adding extra angle — pick Camera or Photo Library</span>
+          <button id="btn-cancel-extra" class="btn btn-secondary btn-xs" type="button">Cancel</button>
+        </div>
+
+        <div class="action-grid">
+          <button id="btn-camera" class="btn btn-primary" type="button">📷 Take Photo</button>
+          <button id="btn-gallery" class="btn btn-secondary" type="button">🖼️ Photo Library</button>
+        </div>
+
+        <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+        <input id="gallery-input" type="file" accept="image/*" hidden>
+
+        <!-- Retina Interactive Crop & Zoom Studio -->
+        <div id="cropper-panel" class="cropper-panel" hidden>
+          <div class="cropper-head">
+            <span>Drag & zoom onto the leaf, flower, or cap</span>
+            <button id="btn-crop-reset" class="btn btn-secondary btn-xs" type="button">Reset</button>
+          </div>
+          <div id="cropper-stage" class="cropper-stage">
+            <canvas id="crop-canvas" width="340" height="340"></canvas>
+            <div class="crop-grid"></div>
+          </div>
+          <div class="zoom-row">
+            <span>Zoom</span>
+            <input id="zoom-slider" type="range" min="1" max="4" step="0.05" value="1">
+            <span id="zoom-label">1.0×</span>
+          </div>
+          <div class="zoom-presets">
+            <button class="btn btn-secondary btn-xs zoom-preset" data-zoom="1" type="button">1×</button>
+            <button class="btn btn-secondary btn-xs zoom-preset" data-zoom="2" type="button">2×</button>
+            <button class="btn btn-secondary btn-xs zoom-preset" data-zoom="3" type="button">3×</button>
+          </div>
+          <div class="action-grid">
+            <button id="btn-crop-cancel" class="btn btn-secondary" type="button">Cancel</button>
+            <button id="btn-crop-confirm" class="btn btn-primary" type="button">Identify Crop</button>
+          </div>
+        </div>
+
+        <!-- Multi-Angle Voting Strip -->
+        <div id="angles-wrap" hidden>
+          <div class="angles-header">
+            <span id="angles-label">1 angle captured</span>
+            <button id="btn-new-id" class="btn btn-secondary btn-xs" type="button">New ID</button>
+          </div>
+          <div class="angles-strip" id="angles-strip"></div>
+        </div>
+
+        <div id="runtime-msg" class="runtime-msg" aria-live="polite">Loading offline species catalog…</div>
       </div>
-      <div id="unknown-box" class="unknown-box" hidden>
-        <strong>Unknown / Low Confidence</strong>
-        Top match is below the 70% threshold. This species may not be in the 12-species Northeast model, or try a closer, well-lit photo.
+
+      <!-- Results Card -->
+      <div id="results-card" class="card" hidden>
+        <div class="results-header">
+          <h2 id="results-title">Top Matches</h2>
+          <span id="latency-tag" class="meta-tag"></span>
+        </div>
+
+        <div id="genus-card" class="genus-card" hidden></div>
+        <div id="unknown-box" class="unknown-box" hidden></div>
+        <div id="candidates-list"></div>
+        <p class="meta-tag" style="margin:8px 0 0;">Tap any match to inspect details or compare genus lookalikes offline.</p>
+
+        <div class="result-footer-actions">
+          <button id="btn-add-angle" class="btn btn-secondary btn-sm" style="flex:1" type="button">+ Add Angle</button>
+          <button id="btn-save-sighting" class="btn btn-primary btn-sm" style="flex:1" type="button">★ Save Sighting</button>
+        </div>
+
+        <div id="save-drawer" hidden>
+          <input id="sighting-note-input" class="note-input" type="text" placeholder="Optional trail note (e.g., hemlock hollow, oak trunk)…">
+          <div class="result-footer-actions">
+            <button id="btn-gps-tag" class="btn btn-secondary btn-sm" type="button">📍 Add GPS</button>
+            <button id="btn-confirm-save" class="btn btn-primary btn-sm" style="flex:1" type="button">Save to Offline Log</button>
+          </div>
+          <div id="gps-status" class="meta-tag" style="margin-top:6px;"></div>
+        </div>
       </div>
-      <div id="candidates-list"></div>
     </section>
 
-    <section class="card">
-      <details class="species-drawer">
-        <summary id="species-drawer-summary">Supported Species (12 Northeast USA)</summary>
-        <ul id="species-list" class="species-list"></ul>
-      </details>
+    <!-- ==================== TAB 2: FIELD GUIDE ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="card">
+        <input id="guide-search" class="search-input" type="search" placeholder="Search 1,450+ species, common name, genus, family…">
+        <div class="filter-chips" id="guide-filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="ne" type="button">NE Regional</button>
+          <button class="chip" data-filter="plant" type="button">Plants</button>
+          <button class="chip" data-filter="mushroom" type="button">Mushrooms</button>
+          <button class="chip" data-filter="toxic" type="button">Toxic / Caution</button>
+          <button class="chip" data-filter="global" type="button">Global Flora</button>
+        </div>
+        <div id="guide-count" class="meta-tag" style="margin-bottom:8px;"></div>
+        <div id="guide-list" class="guide-list"></div>
+        <button id="btn-guide-more" class="btn btn-secondary btn-full btn-sm" style="margin-top:10px;" type="button" hidden>Load More Species</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:0.88rem;">Offline Diagnostics & Cache Health</strong>
+          <span id="diag-meta" class="meta-tag"></span>
+        </div>
+        <div id="cache-health-msg" class="meta-tag" style="margin:6px 0 10px;">Checking offline cache…</div>
+        <div class="action-grid" style="margin-bottom:8px;">
+          <button id="btn-qa" class="btn btn-secondary btn-sm" type="button">Run Parity Self-Test</button>
+          <button id="btn-sw-update" class="btn btn-secondary btn-sm" type="button">Check App Update</button>
+        </div>
+        <div id="qa-box" class="qa-box" aria-live="polite"></div>
+      </div>
     </section>
 
-    <section class="card">
-      <button id="btn-qa" class="btn btn-ghost" type="button">Run Offline Self-Test (Parity Check)</button>
-      <div id="qa-box" class="qa-box" aria-live="polite"></div>
+    <!-- ==================== TAB 3: SIGHTINGS LOG ==================== -->
+    <section id="tab-sightings" class="tab-panel">
+      <div class="card">
+        <div class="results-header">
+          <h2>Offline Sightings Journal</h2>
+          <button id="btn-export-log" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+        </div>
+        <p class="meta-tag" style="margin:0 0 10px;">
+          Stored 100% privately on this device via IndexedDB — works in Airplane Mode.
+        </p>
+        <div id="sightings-list"></div>
+      </div>
     </section>
-
-    <footer class="footer-meta" id="footer-meta">
-      Pure WASM · 160×160 MobileNetV3-Small INT8 · Zero External Requests
-    </footer>
   </main>
 
-  <!-- Hidden 160x160 preprocessing canvas -->
-  <canvas id="preprocess-canvas" width="160" height="160" hidden></canvas>
+  <!-- Offline Species Detail Modal Sheet -->
+  <div id="species-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title"></h3>
+          <div id="modal-sci" class="meta-tag" style="font-style:italic;margin-top:2px;"></div>
+        </div>
+        <button id="btn-modal-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-caution" class="caution-note" hidden></div>
+      <div id="modal-rows" class="modal-rows"></div>
+      <button id="btn-modal-genus" class="btn btn-primary btn-full btn-sm" type="button">Compare Lookalikes in This Genus</button>
+    </div>
+  </div>
 
-  <!-- Pure WASM ONNX Runtime Web (bundled locally, zero CDN calls) -->
+  <!-- Native Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="identify" type="button">
+        <span class="nav-ico">📷</span><span>Identify</span>
+      </button>
+      <button class="nav-btn" data-tab="guide" type="button">
+        <span class="nav-ico">🌿</span><span>Field Guide</span>
+      </button>
+      <button class="nav-btn" data-tab="sightings" type="button">
+        <span class="nav-ico">📓</span><span id="nav-sightings-label">Sightings</span>
+      </button>
+    </div>
+  </nav>
+
+  <canvas id="preprocess-canvas" width="192" height="192" hidden></canvas>
   <script src="./vendor/ort.wasm.min.js"></script>
   <script src="./app.js"></script>
 </body>

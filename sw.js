@@ -1,5 +1,5 @@
-// Tiny Nature NE — Offline-First Service Worker
-const CACHE_NAME = "tiny-nature-ne-v1-25b5dbbe";
+// Tiny Nature NE Pro v3 — Offline-First Service Worker
+const CACHE_NAME = "tiny-nature-ne-pro-v3-8e95786f";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -13,9 +13,11 @@ const PRECACHE_ASSETS = [
   "./vendor/ort.wasm.min.js",
   "./vendor/ort-wasm-simd-threaded.mjs",
   "./vendor/ort-wasm-simd-threaded.wasm",
-  "./model/nature_tiny_int8.onnx",
-  "./model/species_labels.json",
-  "./model/qa_sample.jpg"
+  "./model/inat_ne_int8.onnx",
+  "./model/plantnet_1081_int8.onnx",
+  "./model/species_catalog.json",
+  "./model/qa_ne.jpg",
+  "./model/qa_global.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -32,8 +34,8 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith("tiny-nature-ne-") && key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
+            .filter((k) => k.startsWith("tiny-nature-ne-") && k !== CACHE_NAME)
+            .map((k) => caches.delete(k))
         )
       )
       .then(() => self.clients.claim())
@@ -43,30 +45,27 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
-
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Serve cached app shell for navigation requests (works offline with ?qa=1 too)
   if (req.mode === "navigate") {
     event.respondWith(
       caches.match("./index.html", { ignoreSearch: true })
-        .then((cached) => cached || caches.match("./", { ignoreSearch: true }))
-        .then((cached) => cached || fetch(req))
+        .then((c) => c || caches.match("./", { ignoreSearch: true }))
+        .then((c) => c || fetch(req))
     );
     return;
   }
 
-  // Cache-First for all static assets, WASM runtime, and ONNX model
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((networkResp) => {
-        if (networkResp && networkResp.ok && networkResp.type === "basic") {
-          const copy = networkResp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+      return fetch(req).then((resp) => {
+        if (resp && resp.ok && resp.type === "basic") {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
-        return networkResp;
+        return resp;
       });
     })
   );

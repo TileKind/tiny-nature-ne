@@ -1,13 +1,13 @@
 {
-  "name": "Tiny Nature NE \u2014 Offline Field ID",
-  "short_name": "NE Nature ID",
-  "description": "100% offline Northeast USA plant, tree, and mushroom camera classifier.",
+  "name": "Tiny Nature NE Pro \u2014 Offline Field Guide",
+  "short_name": "NE Nature Pro",
+  "description": "100% offline 1,450+ species Northeast USA & Global plant and mushroom field guide.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#111b15",
-  "theme_color": "#163e2a",
+  "background_color": "#0d1511",
+  "theme_color": "#15422c",
   "icons": [
     {
       "src": "./icons/icon-192.png",
