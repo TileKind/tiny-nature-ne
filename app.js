@@ -1,11 +1,14 @@
-/* NE Nature Pro v3.2: offline plant and mushroom identification */
+/* NE Nature Pro v3.3: offline plant and mushroom identification */
 (() => {
   "use strict";
   const C = window.TinyCore;
   const $ = (id) => document.getElementById(id);
+  const APP_VERSION = "3.3";
+  const SAFETY = window.TinySafety || { species: {}, genus: {}, names: {} };
+  const cautionFor = (sci) => SAFETY.species[sci] || SAFETY.genus[sci.split(" ")[0]] || "";
   const DB_NAME = "tiny-nature-ne-pro-db", DB_STORE = "sightings";
-  const PHOTO_PX = 320, PAGE = 40, NOT_NATURE = "Other";
-  const REQUIRED = ["./index.html", "./app.js", "./core.js", "./styles.css", "./vendor/ort.wasm.min.js", "./vendor/ort-wasm-simd-threaded.mjs",
+  const PHOTO_PX = 320, VIEW_PX = 960, PAGE = 40, NOT_NATURE = "Other";
+  const REQUIRED = ["./index.html", "./app.js", "./core.js", "./safety.js", "./styles.css", "./vendor/ort.wasm.min.js", "./vendor/ort-wasm-simd-threaded.mjs",
     "./vendor/ort-wasm-simd-threaded.wasm", "./vendor/overpass.woff2", "./model/inat_ne_int8.onnx", "./model/plantnet_1081_int8.onnx", "./model/species_catalog.json"];
   const TITLES = { identify: "Identify", guide: "Field guide", journal: "Journal" };
 
@@ -78,7 +81,7 @@
   // ---------- Catalog ----------
   const row = (r) => ({
     scientific_name: r[0], common_name: cap(r[1] || r[0]), genus: r[2] || r[0].split(" ")[0], family: r[3] || "",
-    category: r[4] === "M" ? "Mushroom" : r[4] === "X" ? NOT_NATURE : "Plant", ne_regional: r[5] === 1, caution: r[6] || "", aliases: r[7] || [],
+    category: r[4] === "M" ? "Mushroom" : r[4] === "X" ? NOT_NATURE : "Plant", ne_regional: r[5] === 1, cultivated: r[5] === 2, caution: r[6] || cautionFor(r[0]), aliases: r[7] || [],
   });
 
   async function loadCatalog() {
@@ -91,6 +94,7 @@
       speciesThreshold: num(catalog.species_conf_threshold, 0.55), genusThreshold: num(catalog.genus_conf_threshold, 0.72),
       nonregionalWeight: num(catalog.nonregional_weight, 0.15), otherThreshold: num(catalog.other_threshold, 0.5),
       skipThreshold: num(catalog.global_skip_threshold, 0.72), mushroomSkipThreshold: num(catalog.mushroom_skip_threshold, 0.45),
+      deadlyAlert: num(catalog.deadly_alert_threshold, 0.005), globalPriorOnly: catalog.prior_scope === "global",
     };
     for (const k of ["ne", "global"]) for (const it of catalog.models[k].items) {
       if (it.category === NOT_NATURE || / (x|×|spp\.)$/.test(it.scientific_name)) continue;
@@ -109,6 +113,7 @@
       : "This version hasn’t been measured yet. Treat every answer as a suggestion.";
     const miss = catalog.unrecognized_toxic || [];
     $("missing-text").textContent = miss.length ? `${miss.join(", ")}. This list is not complete. If you photograph one of these, the app will suggest something else.` : "No list is available for this version.";
+    document.querySelector('[data-filter="home"]').hidden = !guide.some((g) => g.cultivated);
     renderGuide();
   }
 
@@ -218,11 +223,16 @@
     c.width = c.height = PHOTO_PX;
     const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img.src, ...place(PHOTO_PX));
     const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.92));
+    // A sharper copy, only for showing on screen
+    const big = document.createElement("canvas"), side = Math.round(Math.max(PHOTO_PX, Math.min(VIEW_PX, Math.min(img.w, img.h) / zoom)));
+    big.width = big.height = side;
+    const bx = big.getContext("2d"); bx.imageSmoothingQuality = "high"; bx.drawImage(img.src, ...place(side));
+    const view960 = big.toDataURL("image/jpeg", 0.85);
     closeCrop();
     if (!blob) { view("start"); status("The photo couldn’t be prepared. Try again."); return; }
     if (!adding) photos = [];
     adding = false;
-    photos.push({ thumb: c.toDataURL("image/jpeg", 0.8), blob, ne: null, global: null });
+    photos.push({ thumb: c.toDataURL("image/jpeg", 0.8), view: view960, blob, ne: null, global: null });
     identify();
   });
 
@@ -249,7 +259,7 @@
   }
 
   function renderPhotos() {
-    $("result-photo").src = photos[photos.length - 1].thumb;
+    $("result-photo").src = photos[photos.length - 1].view;
     const strip = $("angles-strip");
     strip.innerHTML = "";
     if (photos.length > 1) photos.forEach((p, i) => {
@@ -282,12 +292,14 @@
       n = v === "likely" ? 2 : 3; name = best.common_name; sub = best.scientific_name;
       say = v === "chosen" ? "Your choice" : `${v === "strong" ? "Strong match" : "Likely match"}, ${pct(best.probability)}`;
     }
-    const named = v === "strong" || v === "likely" || v === "chosen";
+    const named = ["strong", "likely", "chosen"].includes(v);
     // With no confident match, still surface the worst warning among the guesses.
     const order = ["Deadly", "Toxic", "Irritant", "Lookalike"];
     const risky = named ? null : result.top.filter((t) => t.caution && t.probability >= 0.03).sort((a, b) => order.indexOf(caution(a).level) - order.indexOf(caution(b).level))[0];
+    const alike = named ? C.deadlyLookalike(result, best, cfg) : null;
     $("result-main").innerHTML = `<div class="answer">${v === "other" ? "" : blazes(n)}<div>${say ? `<p class="say">${esc(say)}</p>` : ""}<h2>${esc(name)}</h2>${sub ? `<p class="sci">${esc(sub)}</p>` : ""}</div></div>` +
       (extra ? `<p class="note">${esc(extra)}</p>` : "") +
+      (alike ? `<div class="warn deadly">${icon("alert")}<p><strong>Possible deadly lookalike</strong>This photo also looks a little like ${esc(alike.common_name)}. ${esc(caution(alike).text)} Don’t eat it, and have an expert check it.</p></div>` : "") +
       (named ? warnHtml(best) : risky && v !== "other" ? `<div class="warn">${icon("alert")}<p><strong>Could be harmful</strong>One guess is ${esc(risky.common_name)}. ${esc(caution(risky).text)}</p></div>` : "") +
       (named ? `<button class="link" type="button" id="btn-about">About this species</button>` : "");
     if (named) $("btn-about").onclick = () => openSpecies(best, false);
@@ -330,7 +342,7 @@
     $("species-title").textContent = s.common_name; $("species-sci").textContent = s.scientific_name;
     const other = s.aliases.filter((a) => a.toLowerCase() !== s.common_name.toLowerCase());
     $("species-body").innerHTML = warnHtml(s) + `<dl><dt>Type</dt><dd>${esc(s.category)}</dd>${s.family ? `<dt>Family</dt><dd>${esc(s.family)}</dd>` : ""}` +
-      `${other.length ? `<dt>Also called</dt><dd>${esc(other.join(", "))}</dd>` : ""}<dt>Range</dt><dd>${s.ne_regional ? "Recorded in the Northeast" : "Not known from the Northeast in this app’s data"}</dd></dl>`;
+      `${other.length ? `<dt>Also called</dt><dd>${esc(other.join(", "))}</dd>` : ""}<dt>Range</dt><dd>${s.ne_regional ? "Recorded in the Northeast" : s.cultivated ? "Grown indoors or in gardens" : "Not known from the Northeast in this app’s data"}</dd></dl>`;
     const kin = guide.filter((g) => g.genus === s.genus).length;
     $("btn-species-genus").hidden = kin < 2;
     $("btn-species-genus").textContent = `Compare ${kin} ${s.genus} species`;
@@ -346,7 +358,7 @@
   function setFilter(f) { filter = f; document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === f))); renderGuide(); }
   function renderGuide() {
     const q = $("guide-search").value.trim().toLowerCase().replace(/[’‘]/g, "'");
-    const ok = { ne: (i) => i.ne_regional, plant: (i) => i.category === "Plant", mushroom: (i) => i.category === "Mushroom", toxic: (i) => i.caution, all: () => true }[filter];
+    const ok = { ne: (i) => i.ne_regional, plant: (i) => i.category === "Plant", mushroom: (i) => i.category === "Mushroom", toxic: (i) => i.caution, home: (i) => i.cultivated, all: () => true }[filter];
     shown = guide.filter((i) => ok(i) && (!q || i.search.includes(q)));
     if (q) shown.sort((a, b) => b.common_name.toLowerCase().startsWith(q) - a.common_name.toLowerCase().startsWith(q));
     count = 0; $("guide-list").innerHTML = "";
@@ -533,15 +545,17 @@
     let have = 0;
     if ("caches" in window && "serviceWorker" in navigator) for (const u of REQUIRED) if (await caches.match(new URL(u, location.href).href, { ignoreSearch: true })) have += 1;
     const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration("./") : null;
+    if (reg) offerUpdate(reg);
     const ready = Boolean(reg && reg.active && have === REQUIRED.length);
     pill.textContent = ready ? "Works offline" : navigator.onLine ? "Saving for offline…" : "Not saved for offline";
     pill.className = ready ? "offline" : "offline warn";
-    $("cache-health-msg").textContent = `${ready ? "Everything needed is on this phone." : `${have} of ${REQUIRED.length} files saved. Keep the app open while online.`} Version ${catalog ? `${catalog.version} (${catalog.build_id})` : "unknown"}.`;
+    $("cache-health-msg").textContent = `${ready ? "Everything needed is on this phone." : `${have} of ${REQUIRED.length} files saved. Keep the app open while online.`} Version ${APP_VERSION}${catalog ? ` (species list ${catalog.build_id})` : ""}.`;
     $("install-hint").hidden = standalone || !/iPhone|iPad|iPod/.test(navigator.userAgent);
     return ready;
   }
+  let restart = false;
   function offerUpdate(reg) {
-    if (reg.waiting && navigator.serviceWorker.controller) toast("An update is ready.", "Restart app", () => { const w = reg.waiting; if (w) w.postMessage("activate"); });
+    if (reg.waiting && navigator.serviceWorker.controller && $("toast-btn").hidden !== false) toast("An update is ready.", "Restart app", () => { restart = true; const w = reg.waiting; if (w) w.postMessage("activate"); else location.reload(); });
   }
   async function initOffline() {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -549,13 +563,16 @@
       const had = Boolean(navigator.serviceWorker.controller);
       let reloading = false;
       // The page, species list and models must come from the same version
-      navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !reloading) { reloading = true; location.reload(); } else checkOffline(); });
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if ((had || restart) && !reloading) { reloading = true; location.reload(); } else checkOffline(); });
       try {
         const reg = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
         offerUpdate(reg);
         const watch = (w) => w && w.addEventListener("statechange", () => { offerUpdate(reg); checkOffline(); });
         watch(reg.installing);
         reg.addEventListener("updatefound", () => watch(reg.installing));
+        const look = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+        look();
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
       } catch (e) { console.warn("Offline copy unavailable:", e); }
     }
     checkOffline(); setTimeout(checkOffline, 4000);

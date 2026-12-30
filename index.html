@@ -88,6 +88,7 @@
         <button class="chip" data-filter="ne" aria-pressed="true" type="button">Northeast</button>
         <button class="chip" data-filter="plant" aria-pressed="false" type="button">Plants</button>
         <button class="chip" data-filter="mushroom" aria-pressed="false" type="button">Mushrooms</button>
+        <button class="chip" data-filter="home" aria-pressed="false" type="button" hidden>House and garden</button>
         <button class="chip" data-filter="toxic" aria-pressed="false" type="button">Has a warning</button>
         <button class="chip" data-filter="all" aria-pressed="false" type="button">Everything</button>
       </div>
@@ -156,6 +157,7 @@
   <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-btn" type="button" hidden></button></div>
   <canvas id="preprocess-canvas" width="224" height="224" hidden></canvas>
   <script src="./vendor/ort.wasm.min.js"></script>
+  <script src="./safety.js"></script>
   <script src="./core.js"></script>
   <script src="./app.js"></script>
 </body>

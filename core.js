@@ -57,7 +57,7 @@
       if (!probs) return;
       for (let i = 0; i < probs.length; i++) {
         const it = items[i];
-        const prior = cfg.hybrid && it.category !== "Other" && !it.ne_regional ? cfg.nonregionalWeight : 1;
+        const prior = cfg.hybrid && (tag === "Global" || !cfg.globalPriorOnly) && it.category !== "Other" && !it.ne_regional ? cfg.nonregionalWeight : 1;
         const s = probs[i] * w * prior;
         total += s;
         if (it.category === "Other" || probs[i] < 0.0005) continue;
@@ -72,6 +72,8 @@
     const list = Array.from(map.values());
     for (const x of list) x.probability = total > 0 ? x.score / total : 0;
     list.sort((a, b) => b.probability - a.probability);
+    // Most likely deadly species anywhere in the list, however far down
+    const deadly = list.find((x) => /^Deadly/.test(x.caution || "")) || null;
     const genera = new Map();
     for (const x of list) {
       const g = genera.get(x.genus) || { genus: x.genus, family: x.family, prob: 0 };
@@ -80,7 +82,7 @@
       genera.set(x.genus, g);
     }
     const topGenus = Array.from(genera.values()).sort((a, b) => b.prob - a.prob)[0] || null;
-    return { top: list.slice(0, 5), topGenus, other: otherProb(neProbs, neItems) };
+    return { top: list.slice(0, 5), topGenus, deadly, other: otherProb(neProbs, neItems) };
   }
 
   // "other" | "strong" | "likely" | "genus" | "unsure"
@@ -93,7 +95,13 @@
     return "unsure";
   }
 
-  const api = { softmax, average, bestSpecies, otherProb, needsGlobal, fuse, verdict };
+  // A deadly species worth mentioning beside a named answer that isn't itself marked deadly
+  function deadlyLookalike(r, named, cfg) {
+    if (!r.deadly || !named || /^Deadly/.test(named.caution || "")) return null;
+    return r.deadly.scientific_name !== named.scientific_name && r.deadly.probability >= cfg.deadlyAlert ? r.deadly : null;
+  }
+
+  const api = { softmax, average, bestSpecies, otherProb, needsGlobal, fuse, verdict, deadlyLookalike };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TinyCore = api;
 })(typeof self !== "undefined" ? self : this);
