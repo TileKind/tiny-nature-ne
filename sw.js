@@ -1,5 +1,5 @@
 // NE Nature Pro: offline copy
-const CACHE_NAME = "tiny-nature-ne-pro-v3-33-acfb709f";
+const CACHE_NAME = "tiny-nature-ne-pro-v3-45df369a";
 const ASSETS = ["./", "./index.html", "./styles.css", "./safety.js", "./core.js", "./app.js", "./manifest.json",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png",
   "./vendor/ort.wasm.min.js", "./vendor/ort-wasm-simd-threaded.mjs", "./vendor/ort-wasm-simd-threaded.wasm",

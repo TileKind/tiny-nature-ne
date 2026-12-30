@@ -1,9 +1,9 @@
-/* NE Nature Pro v3.3: offline plant and mushroom identification */
+/* NE Nature Pro v4.0: offline plant and mushroom identification */
 (() => {
   "use strict";
   const C = window.TinyCore;
   const $ = (id) => document.getElementById(id);
-  const APP_VERSION = "3.3";
+  const APP_VERSION = "4.0";
   const SAFETY = window.TinySafety || { species: {}, genus: {}, names: {} };
   const cautionFor = (sci) => SAFETY.species[sci] || SAFETY.genus[sci.split(" ")[0]] || "";
   const DB_NAME = "tiny-nature-ne-pro-db", DB_STORE = "sightings";
