@@ -1,0 +1,28 @@
+NE Nature Pro: what you may do with it
+
+NE Nature Pro is free and for non-commercial use only. No single licence covers everything in it.
+
+RECOGNITION MODEL
+model/v4_northeast.*.bin: for non-commercial use only. It was trained on photos of the iNaturalist 2021 competition, most of them shared for non-commercial use. Don't sell it, put it in a paid product, or use it to train a commercial model.
+model/v4_worldwide.*.bin: trained on Pl@ntNet-300K. Offered under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/ , as far as the maker of this app holds rights in it.
+
+PHOTOS (photos/*.bin)
+Each photo keeps its own licence (CC BY 4.0, CC0 1.0). Photographer, licence and photo number are in data/refs.json and beside each photo in the app. The photos were cropped, made smaller and converted to WebP.
+The test photos in model/ are credited in CREDITS.txt.
+
+TEXT AND FACTS (data/)
+Wikipedia text (data/profiles-*.json, the entries that link to en.wikipedia.org): CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Shortened and rearranged; some sentences were left out. That text stays under CC BY-SA 4.0.
+Facts from Kew's World Checklist of Vascular Plants: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ . Reworded.
+Facts from USDA PLANTS and Wikidata: public domain (CC0).
+Everyday names: from iNaturalist (iNaturalist's terms, non-commercial use) and from public plant lists.
+Map (data/map.bin): public domain (U.S. Geological Survey, Natural Earth).
+
+SOFTWARE AND TYPEFACE (vendor/)
+ONNX Runtime Web: MIT License, text in CREDITS.txt. It includes other people's code; their notices are in vendor/ort-ThirdPartyNotices.txt.
+Overpass typeface: SIL Open Font License 1.1, text in vendor/overpass-LICENSE.txt.
+
+APP CODE, SURVIVAL GUIDE AND DRAWINGS
+The owner hasn't chosen terms for the app's own code yet. Until that is done, please ask before you reuse it.
+
+Everyone who made something in here is named in CREDITS.txt.
+NE Nature Pro is an independent project. iNaturalist, Kew, Pl@ntNet, the CDC, the American Red Cross and the other sources named here didn't make, check or endorse it.

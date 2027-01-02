@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-YzaB/44ARq5Nzi92Ymm99jNC6VCGegzkyWUG/no1OX0='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NE Nature Pro</title>
   <meta name="theme-color" content="#e6ece8">
@@ -12,41 +13,106 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" href="./vendor/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    #boot { margin: 0 0 1rem; padding: 1rem; border: 3px solid #a3201d; border-radius: .5rem; background: #fff; color: #15302b; font: 1.0625rem/1.4 system-ui, sans-serif; }
+    #boot[hidden] { display: none; } #boot p { margin: 0 0 .75rem; }
+    #boot a { display: block; padding: 1rem; border-radius: .5rem; background: #a3201d; color: #fff; font-size: 1.25rem; font-weight: 700; text-align: center; text-decoration: none; }
+    #boot button { display: block; width: 100%; margin-top: .75rem; padding: .75rem; border: 2px solid #15302b; border-radius: .5rem; background: none; color: inherit; font: inherit; font-weight: 700; }
+    .nocss body { margin: 1rem; font: 1.0625rem/1.4 system-ui, sans-serif; } .nocss svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; } .nocss #btn-field { display: inline-block; padding: .75rem 1rem; border-radius: .5rem; background: #a3201d; color: #fff; font-weight: 700; }
+  </style>
+  <script>
+    /* If anything the app needs is missing, broken or never arrives, the person still gets a plain sentence and a 911 link. Stays inside this page so that nothing has to load first. */
+    (function () {
+      var d = document, root = d.documentElement, late, css, bad = "The app couldn\u2019t start. Connect to the internet, close the app and open it again. In an emergency, call now.";
+      function show(text) {
+        var b = d.getElementById("boot");
+        if (!b) { if (d.readyState === "loading") setTimeout(function () { if (!root.dataset.ready) show(text); }, 200); return; }
+        d.getElementById("boot-text").textContent = text || bad; b.hidden = false;
+        d.getElementById("boot-again").onclick = function () { location.reload(); };
+      }
+      window.TinyBoot = { fail: function (text) { clearTimeout(late); show(text); }, done: function () { clearTimeout(late); var b = d.getElementById("boot"); if (b) b.hidden = true; } };
+      late = setTimeout(function () { show("The app is taking a long time to open. In an emergency, don\u2019t wait for it: call now."); }, 6000);
+      // A style sheet that never answers would keep the whole screen white
+      css = setTimeout(function () {
+        var l = d.querySelector("link[rel=stylesheet]"), n;
+        if (!l || l.sheet) return;
+        n = d.createElement("link"); n.rel = "stylesheet"; n.media = "print"; n.onload = function () { n.media = "all"; root.classList.remove("nocss"); }; n.href = l.href;
+        root.classList.add("nocss"); l.remove(); d.head.appendChild(n);
+      }, 4000);
+      // Another version took over while this page was still loading: what it asked the old one for may never come. The new one has everything.
+      try { navigator.serviceWorker.addEventListener("controllerchange", function () { if (!root.dataset.ready) setTimeout(function () { if (!root.dataset.ready) location.reload(); }, 2500); }); } catch (_e) { /* no offline copy here */ }
+      window.addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.tagName === "LINK") { if (t.rel === "stylesheet" && t.media !== "print") { clearTimeout(css); root.classList.add("nocss"); } return; }
+        if (root.dataset.ready || (t && t.tagName && t.tagName !== "SCRIPT")) return;
+        window.TinyBoot.fail();
+      }, true);
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles5.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10H3V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></symbol>
     <symbol id="i-photos" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9" r="1.3"/></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C3 10 9 4 20 4c1 10-4 17-13 14"/><path d="M4 21c2-6 6-9 11-11"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M3 12c0-5 4-8.5 9-8.5s9 3.5 9 8.5c0 1-4 1.5-9 1.5S3 13 3 12z"/><path d="M9.5 13.5 9 20.5h6l-.5-7"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 13C12 8 8 6 3.5 6c0 5 3 7 8.5 7zM12 11c0-4 3-6.5 7.5-7 .5 4.5-2 7.5-7.5 7.5"/></symbol>
+    <symbol id="i-angles" viewBox="0 0 24 24"><path d="M8 8V4h12v12h-4"/><path d="M4 8h12v12H4zM10 11v6M7 14h6"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h13M9 8h6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.500L19 7"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.500M12 17.200v.3"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 20v-7M12 13 5 6M12 13l7-7M5 11V6h5M14 6h5v5"/></symbol>
+    <symbol id="i-join" viewBox="0 0 24 24"><path d="M12 4v8M5 20l7-8 7 8M8.5 7.5 12 4l3.5 3.5"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2"/><path d="M12 7c-2.200-1.600-2-5 0-5s2.200 3.400 0 5zM13.900 8.400c.9-2.600 4.200-3.400 4.800-1.500s-2.200 3.300-4.800 1.500zM13.200 10.600c2.700 0 4.500 2.900 2.900 4.100s-3.800-1.500-2.900-4.100zM10.800 10.600c.9 2.600-1.300 5.300-2.900 4.100s.2-4.100 2.900-4.100zM10.100 8.400c-2.600 1.800-5.400.4-4.800-1.500s3.900-1.100 4.800 1.500z"/><path d="M12 11v11"/></symbol>
+    <symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 5 3 20h18zM12 5l1.300-2.100M12 5l-1.300-2.100M12 12.500 8.300 20M12 12.500 15.700 20"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M8.500 9H6v12h12V9h-2.500M12 14.500V3M8.500 6.300 12 2.800l3.500 3.500"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/></symbol>
   </svg>
 
   <header class="top">
-    <h1 id="screen-title">Identify</h1>
-    <span id="offline-pill" class="offline" role="status">Checking</span>
+    <h1 id="screen-title" tabindex="-1">Identify</h1>
+    <a id="btn-field" class="field-btn" href="tel:911" role="button">Emergency</a>
     <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
   </header>
 
+  <p id="no-signal" class="no-signal" role="status" hidden>No signal. Everything here still works.</p>
+  <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-btn" type="button" hidden></button></div>
+
   <main>
+    <div id="boot" role="alert" hidden><p id="boot-text"></p><a href="tel:911">Call 911</a><button id="boot-again" type="button">Try again</button></div>
+    <noscript><p>This app needs JavaScript. In an emergency, <a href="tel:911">call 911</a>.</p></noscript>
     <!-- Identify -->
-    <section id="tab-identify" class="panel">
+    <section id="tab-identify" class="panel" aria-labelledby="screen-title">
       <div id="view-start">
-        <p id="install-hint" class="hint" hidden>To use this without signal, tap Share, then <strong>Add to Home Screen</strong>. Open it once while online and wait for “Works offline”.</p>
+        <div id="install-hint" class="install" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><p><strong>Install it first.</strong> Tap Share, then Add to Home Screen. Open it there once while online. Finds saved here in Safari don&rsquo;t move across.</p></div>
+        <div id="update-card" class="update" role="status" hidden><p id="update-text"><strong>An update is ready.</strong> Restarting takes a few seconds. Your finds stay.</p><div class="pair"><button id="btn-restart" class="btn small primary" type="button">Restart app</button><button id="btn-later" class="btn small" type="button">Later</button></div></div>
         <div class="finder">
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <h2 id="start-title">What did you find?</h2>
+          <p class="tag fresh" id="start-tag" hidden><svg aria-hidden="true"><use href="#i-sprout"/></svg>New plant</p>
+          <div class="subjects" aria-hidden="true"><svg><use href="#i-leaf"/></svg><svg><use href="#i-flower"/></svg><svg><use href="#i-cap"/></svg></div>
+          <h2 id="start-title" tabindex="-1">What did you find?</h2>
           <p id="start-text">Fill the frame with one leaf, flower or cap.</p>
+          <button id="btn-camera" class="shutter" type="button"><span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>Take a photo</button>
         </div>
-        <button id="btn-camera" class="btn primary big" type="button"><svg><use href="#i-camera"/></svg>Take a photo</button>
-        <button id="btn-gallery" class="btn big" type="button"><svg><use href="#i-photos"/></svg>Choose a photo</button>
-        <button id="btn-cancel-extra" class="btn quiet" type="button" hidden>Back to the result</button>
+        <button id="btn-gallery" class="btn big" type="button"><svg aria-hidden="true"><use href="#i-photos"/></svg>Choose photos</button>
+        <div id="unsaved" class="unsaved" hidden>
+          <h3>Not saved yet</h3>
+          <div id="unsaved-strip" class="recent-strip"></div>
+          <p class="count">They stay until you save or remove them.</p>
+        </div>
+        <div class="start-foot"><p id="start-using" class="using"></p><span id="offline-pill" class="offline">Checking</span></div>
         <p class="note"><strong>Never eat a wild plant or mushroom because this app named it.</strong> Deadly lookalikes exist, and it can be wrong.</p>
         <div id="recent" hidden>
           <h3>Recent finds</h3>
@@ -54,111 +120,214 @@
         </div>
       </div>
 
-      <div id="view-crop" hidden>
-        <p class="lead">Drag and pinch until the plant or mushroom fills the frame.</p>
+      <div id="view-frame" hidden>
+        <div id="frame-head" class="frame-head"></div>
         <div id="cropper-stage" class="stage">
-          <canvas id="crop-canvas" width="680" height="680" role="img" aria-label="Photo being cropped"></canvas>
+          <canvas id="crop-canvas" width="720" height="720" role="img" aria-label="Photo being framed"></canvas>
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
         </div>
         <label class="zoom" for="zoom-slider">Zoom <input id="zoom-slider" type="range" min="1" max="6" step="0.05" value="1"></label>
-        <button id="btn-crop-confirm" class="btn primary big" type="button">Identify</button>
+        <p class="lead">Drag and pinch until one leaf, flower or cap fills the frame.</p>
+        <button id="btn-crop-confirm" class="btn primary big" type="button">Use this framing</button>
         <button id="btn-crop-cancel" class="btn quiet" type="button">Cancel</button>
       </div>
 
       <div id="view-result" hidden>
-        <div class="shot"><img id="result-photo" alt="Your photo"></div>
-        <div class="shots" id="angles-strip"></div>
-        <div id="result-main" aria-live="polite"></div>
-        <div id="result-actions" class="pair">
-          <button id="btn-save-sighting" class="btn primary" type="button">Save to journal</button>
-          <button id="btn-new-id" class="btn" type="button">New photo</button>
-        </div>
+        <div id="split-ask" class="split-ask" role="status" hidden></div>
+        <div id="plant-ctx" class="plant-ctx" hidden></div>
+        <div class="shot"><button id="btn-shot" type="button"><img id="result-photo" alt=""></button><button id="btn-adjust" class="pill" type="button" aria-label="Adjust framing"><svg aria-hidden="true"><use href="#i-frame"/></svg></button></div>
+        <div id="result-main"></div>
+        <div id="result-tray" class="tray"></div>
+        <div id="result-compare"></div>
         <div id="result-others"></div>
-        <p class="note"><strong>No warning shown doesn’t mean it’s safe.</strong> Many poisonous species aren’t in this app. <button class="link" id="btn-missing" type="button">See which ones</button></p>
+        <p class="using" id="result-using"></p>
+        <p class="note" id="result-note"><strong>No warning shown doesn&rsquo;t mean it&rsquo;s harmless.</strong> Many poisonous species aren&rsquo;t in this app. <button class="link" id="btn-missing" type="button">See which ones</button></p>
       </div>
       <p id="runtime-msg" class="status" role="status"></p>
-      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
-      <input id="gallery-input" type="file" accept="image/*" hidden>
+      <input id="new-camera" type="file" accept="image/*" capture="environment" hidden aria-label="Camera, new plant">
+      <input id="new-gallery" type="file" accept="image/*" multiple hidden aria-label="Photo library, new plant">
+      <input id="angle-camera" type="file" accept="image/*" capture="environment" hidden aria-label="Camera, same plant">
+      <input id="angle-gallery" type="file" accept="image/*" multiple hidden aria-label="Photo library, same plant">
     </section>
 
     <!-- Field guide -->
-    <section id="tab-guide" class="panel" hidden>
-      <div class="search"><svg><use href="#i-search"/></svg><input id="guide-search" type="search" aria-label="Search species" placeholder="Name, genus or family" autocomplete="off"></div>
-      <div class="chips" id="guide-filters" role="group" aria-label="Filter species">
-        <button class="chip" data-filter="ne" aria-pressed="true" type="button">Northeast</button>
-        <button class="chip" data-filter="plant" aria-pressed="false" type="button">Plants</button>
-        <button class="chip" data-filter="mushroom" aria-pressed="false" type="button">Mushrooms</button>
-        <button class="chip" data-filter="home" aria-pressed="false" type="button" hidden>House and garden</button>
-        <button class="chip" data-filter="toxic" aria-pressed="false" type="button">Has a warning</button>
-        <button class="chip" data-filter="all" aria-pressed="false" type="button">Everything</button>
+    <section id="tab-guide" class="panel" aria-labelledby="screen-title" hidden>
+      <div class="search pinned"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="guide-search" type="search" enterkeyhint="search" aria-label="Search species" placeholder="Search by name" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+      <div class="segments" id="guide-kinds" role="group" aria-label="Kind">
+        <button data-kind="" aria-pressed="true" type="button">All</button>
+        <button data-kind="P" aria-pressed="false" type="button">Plants</button>
+        <button data-kind="M" aria-pressed="false" type="button">Mushrooms</button>
       </div>
-      <p id="guide-count" class="count" role="status"></p>
+      <div class="chips" id="guide-filters" role="group" aria-label="Show only">
+        <button class="chip" data-filter="ne" aria-pressed="true" type="button">New England only</button>
+        <button class="chip" data-filter="deadly" aria-pressed="false" type="button">Deadly</button>
+        <button class="chip" data-filter="warned" aria-pressed="false" type="button">Any warning</button>
+        <button class="chip" data-filter="home" aria-pressed="false" type="button" hidden>House and garden</button>
+      </div>
+      <div class="list-head"><div><h2 id="guide-title"></h2><p id="guide-count" class="count" role="status"></p></div><button id="btn-guide-view" class="btn small" type="button"></button></div>
+      <button id="btn-guide-all" class="btn small" type="button" hidden></button>
       <div id="guide-list" class="rows"></div>
       <button id="btn-guide-more" class="btn" type="button" hidden>Show more</button>
     </section>
 
     <!-- Journal -->
-    <section id="tab-journal" class="panel" hidden>
-      <div class="bar"><p id="journal-count" class="count"></p><button id="btn-export-log" class="btn small" type="button">Export spreadsheet</button></div>
-      <div id="sightings-list" class="rows"></div>
+    <section id="tab-journal" class="panel" aria-labelledby="screen-title" hidden>
+      <button id="journal-unsaved" class="row unsaved-row" type="button" hidden></button>
+      <p id="journal-count" class="count"></p>
+      <div id="backup-nudge" class="nudge" hidden><p id="nudge-text"></p><button id="btn-nudge" class="btn small" type="button">Save a copy</button></div>
+      <div id="sightings-list"></div>
     </section>
+
+    <!-- Map -->
+    <section id="tab-map" class="panel map-panel" aria-labelledby="screen-title" hidden>
+      <div id="map-box" class="map-box"><p class="count map-wait" id="map-msg">Opening the map&hellip;</p><p id="map-empty" class="map-empty" hidden>Your finds will show here as pins. Save one with its place to start.</p></div>
+      <button id="btn-map-back" class="btn map-back" type="button" hidden><svg aria-hidden="true"><use href="#i-back"/></svg>Back to my numbers</button>
+      <div class="map-foot"><button id="btn-map-me" class="btn small" type="button"><svg aria-hidden="true"><use href="#i-pin"/></svg>Show where I am</button><p id="map-note" class="count" role="status"></p></div>
+    </section>
+
+    <!-- Survival -->
+    <section id="tab-survival" class="panel" aria-labelledby="screen-title" hidden><div id="survival-box"></div></section>
   </main>
 
+  <!-- Same plant or new plant: always both, always named -->
+  <div id="plant-bar" class="plant-bar" hidden>
+    <button id="btn-angle" class="bar-btn same" type="button"><svg aria-hidden="true"><use href="#i-angles"/></svg><span><b id="btn-angle-text">Add angle 2</b><small>same plant</small></span></button>
+    <button id="btn-new-plant" class="bar-btn fresh" type="button"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span><b>New plant</b><small>starts fresh</small></span></button>
+  </div>
+
   <nav aria-label="Main">
-    <button class="nav-btn" data-tab="identify" type="button" aria-current="page"><svg><use href="#i-camera"/></svg>Identify</button>
-    <button class="nav-btn" data-tab="guide" type="button"><svg><use href="#i-leaf"/></svg>Field guide</button>
-    <button class="nav-btn" data-tab="journal" type="button"><svg><use href="#i-book"/></svg>Journal</button>
+    <button class="nav-btn" data-tab="identify" type="button" aria-current="page"><svg aria-hidden="true"><use href="#i-camera"/></svg>Identify</button>
+    <button class="nav-btn" data-tab="guide" type="button"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Species</button>
+    <button class="nav-btn" data-tab="journal" type="button"><svg aria-hidden="true"><use href="#i-book"/></svg>Journal</button>
+    <button class="nav-btn" data-tab="map" type="button"><svg aria-hidden="true"><use href="#i-map"/></svg>Map</button>
+    <button class="nav-btn" data-tab="survival" type="button" hidden><svg aria-hidden="true"><use href="#i-tent"/></svg>Survival</button>
   </nav>
 
-  <dialog id="sheet-species" aria-labelledby="species-title">
-    <div class="sheet-head"><div><h2 id="species-title"></h2><p id="species-sci" class="sci"></p></div><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <dialog id="sheet-angle" aria-labelledby="angle-title">
+    <div class="sheet-head"><div><p class="tag same"><svg aria-hidden="true"><use href="#i-angles"/></svg><span id="angle-tag">Same plant</span></p><h2 id="angle-title"></h2></div><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div id="angle-strip" class="strip"></div>
+    <p id="angle-text"></p>
+    <p id="angle-ideas" class="count"></p>
+    <button id="btn-angle-camera" class="btn primary big" type="button"><svg aria-hidden="true"><use href="#i-camera"/></svg><span id="btn-angle-camera-text"></span></button>
+    <button id="btn-angle-gallery" class="btn big" type="button"><svg aria-hidden="true"><use href="#i-photos"/></svg><span id="btn-angle-gallery-text">Choose photos of this plant</span></button>
+    <button id="btn-angle-new" class="btn quiet" type="button">It&rsquo;s a different plant</button>
+  </dialog>
+
+  <dialog id="sheet-photo" aria-labelledby="photo-title">
+    <div class="sheet-head"><h2 id="photo-title"></h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <img id="photo-big" class="photo-big" alt="">
+    <p id="photo-says" class="count"></p>
+    <div class="actions">
+      <button id="btn-photo-frame" type="button"><svg aria-hidden="true"><use href="#i-frame"/></svg>Adjust framing</button>
+      <button id="btn-photo-split" type="button"><svg aria-hidden="true"><use href="#i-split"/></svg>Split into its own plant</button>
+      <button id="btn-photo-remove" class="danger" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Remove this photo</button>
+    </div>
+  </dialog>
+
+  <dialog id="sheet-species" class="tall" aria-labelledby="species-title">
+    <div class="sheet-head sticky"><div><h2 id="species-title" tabindex="-1"></h2><p id="species-sci" class="sci"></p></div><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
     <div id="species-body"></div>
     <button id="btn-use-species" class="btn primary big" type="button" hidden>This is what I found</button>
-    <button id="btn-species-genus" class="btn big" type="button"></button>
+  </dialog>
+
+  <dialog id="sheet-pair" class="tall" aria-labelledby="pair-title">
+    <div class="sheet-head sticky"><h2 id="pair-title">Compare</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div id="pair-body"></div>
+  </dialog>
+
+  <dialog id="sheet-find" class="tall" aria-labelledby="find-title">
+    <div class="sheet-head sticky"><div><h2 id="find-title" tabindex="-1"></h2><p id="find-sci" class="sci"></p></div><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div id="find-body"></div>
+  </dialog>
+
+  <dialog id="sheet-same" aria-labelledby="same-title">
+    <div class="sheet-head"><h2 id="same-title">Same plant?</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div id="same-strip" class="strip"></div>
+    <button id="btn-same-yes" class="btn primary big" type="button"><svg aria-hidden="true"><use href="#i-angles"/></svg><span id="btn-same-yes-text"></span></button>
+    <button id="btn-same-no" class="btn big" type="button"><svg aria-hidden="true"><use href="#i-sprout"/></svg>No, separate plants</button>
+  </dialog>
+
+  <dialog id="sheet-where" aria-labelledby="where-title">
+    <div class="sheet-head"><h2 id="where-title">Remember where you found it?</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <p>Your find is saved. The app can also note the spot, now and for each find you save later, so your map can show it. Places stay on this phone.</p>
+    <button id="btn-where-yes" class="btn primary big" type="button"><svg aria-hidden="true"><use href="#i-pin"/></svg>Yes, add the place</button>
+    <button id="btn-where-no" class="btn big" type="button">No, don&rsquo;t ask again</button>
   </dialog>
 
   <dialog id="sheet-save" aria-labelledby="save-title">
     <form method="dialog" id="save-form">
-      <div class="sheet-head"><h2 id="save-title">Save to journal</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <div class="sheet-head"><h2 id="save-title">Edit find</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
       <label class="field" for="save-name">Name<input id="save-name" type="text" list="species-names" autocomplete="off"></label>
       <datalist id="species-names"></datalist>
       <label class="check"><input id="save-confirmed" type="checkbox"> I checked this with a field guide or an expert</label>
       <label class="field" for="save-note">Note<textarea id="save-note" rows="3"></textarea></label>
-      <div class="place"><button id="btn-gps-tag" class="btn small" type="button"><svg><use href="#i-pin"/></svg>Add location</button><span id="gps-status" class="count" role="status"></span></div>
-      <button id="btn-confirm-save" class="btn primary big" type="submit">Save to journal</button>
-      <button id="btn-delete" class="btn quiet danger" type="button" hidden>Delete from journal</button>
+      <div class="place"><button id="btn-gps-tag" class="btn small" type="button"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="btn-gps-text">Add location</span></button><span id="gps-status" class="count" role="status"></span></div>
+      <button id="btn-confirm-save" class="btn primary big" type="submit">Save changes</button>
       <p id="save-error" class="error" role="alert"></p>
     </form>
   </dialog>
 
-  <dialog id="sheet-settings" aria-labelledby="settings-title">
-    <div class="sheet-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-    <fieldset id="engine-set"><legend>Look among</legend>
-      <label class="check"><input type="radio" name="engine" value="hybrid" checked> Northeast first, then worldwide plants</label>
-      <label class="check"><input type="radio" name="engine" value="ne"> Northeast plants and mushrooms only</label>
-      <label class="check"><input type="radio" name="engine" value="global"> Worldwide plants only (no mushrooms)</label>
-    </fieldset>
+  <dialog id="sheet-place" aria-labelledby="place-title">
+    <div class="sheet-head"><h2 id="place-title">Place and season</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <p>The app favors species recorded near this place at this time of year. It never takes a warning away.</p>
+    <label class="switch" for="place-on"><span>Use place and season</span><input id="place-on" type="checkbox" role="switch"></label>
+    <div id="place-rest">
+      <div id="place-photo" class="place-photo" hidden></div>
+      <label class="field" for="place-home">Home place<select id="place-home"></select></label>
+      <div class="place"><button id="btn-place-me" class="btn small" type="button"><svg aria-hidden="true"><use href="#i-pin"/></svg>Use my location</button><span id="place-status" class="count" role="status"></span></div>
+      <label class="field" for="place-month">Month<select id="place-month"></select></label>
+      <p class="count">Photos from your library can carry a place and date, and those are used first. Photos taken here don&rsquo;t carry a place. All of this stays on your phone.</p>
+    </div>
+    <button class="btn primary big" data-close type="button">Done</button>
+  </dialog>
+
+  <dialog id="sheet-settings" class="tall" aria-labelledby="settings-title">
+    <div class="sheet-head sticky"><h2 id="settings-title">Settings</h2><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
     <fieldset id="theme-set"><legend>Appearance</legend>
       <label class="check"><input type="radio" name="theme" value="auto" checked> Match my phone</label>
       <label class="check"><input type="radio" name="theme" value="light"> Light, best in sun</label>
       <label class="check"><input type="radio" name="theme" value="dark"> Dark</label>
     </fieldset>
-    <h3>Accuracy</h3><p id="accuracy-text"></p>
-    <h3 id="missing-title">Poisonous species this app can’t recognize</h3><p id="missing-text"></p>
-    <h3>Journal backup</h3>
-    <p>Your journal is stored only on this device. Save a copy now and then.</p>
+    <h3>Place and season</h3>
+    <button id="btn-settings-place" class="row" type="button"><span><b id="settings-place-text"></b><small id="settings-place-sub"></small></span><svg aria-hidden="true" class="go"><use href="#i-next"/></svg></button>
+    <label class="switch" for="find-place-on"><span>Note the place of each find</span><input id="find-place-on" type="checkbox" role="switch"></label>
+    <fieldset id="engine-set" hidden><legend>Look among</legend>
+      <label class="check"><input type="radio" name="engine" value="hybrid" checked> Northeast first, then worldwide plants</label>
+      <label class="check"><input type="radio" name="engine" value="ne"> Northeast plants and mushrooms only</label>
+      <label class="check"><input type="radio" name="engine" value="global"> Worldwide plants only (no mushrooms)</label>
+    </fieldset>
+    <h3>Journal</h3>
+    <p>Your journal is stored only on this phone. Save a copy now and then.</p>
     <div class="pair"><button id="btn-backup" class="btn small" type="button">Save a copy</button><button id="btn-restore" class="btn small" type="button">Restore a copy</button></div>
-    <input id="restore-input" type="file" accept="application/json,.json" hidden><p id="backup-msg" class="count" role="status"></p>
-    <h3>Offline copy</h3><p id="cache-health-msg"></p>
-    <div class="pair"><button id="btn-sw-update" class="btn small" type="button">Check for update</button><button id="btn-qa" class="btn small" type="button">Test recognition</button></div>
-    <div id="qa-box" class="qa" role="status" hidden></div>
+    <button id="btn-export-log" class="btn small wide" type="button">Export spreadsheet</button>
+    <input id="restore-input" type="file" accept="application/json,.json" hidden aria-label="Journal backup file"><p id="backup-msg" class="count" role="status"></p>
+    <h3>Species photos</h3><p id="packs-text"></p><p id="packs-msg" class="count" role="status"></p>
+    <progress id="packs-bar" max="1" value="0" hidden aria-label="Photo download"></progress>
+    <div class="pair"><button id="btn-packs" class="btn small" type="button">Download all</button><button id="btn-packs-remove" class="btn small" type="button" hidden>Remove</button></div>
+    <h3>Without signal</h3><p id="cache-health-msg"></p><p id="storage-msg" class="count"></p>
+    <div class="more">
+      <details><summary>How often it&rsquo;s right</summary><p id="accuracy-text"></p></details>
+      <details id="missing"><summary id="missing-title">Poisonous species it can&rsquo;t recognize</summary><p id="missing-text"></p></details>
+      <details><summary>Privacy</summary><p>Your photos, places and journal stay on this phone. The app has no account, ads or tracking, and sends nothing to us. It downloads its own files from GitHub, which records visitors&rsquo; internet addresses for security. Links to other sites open only when you tap them.</p><p>A journal copy you save or share contains your photos, notes and exact places, so take care with rare plants.</p></details>
+      <details><summary>Sources and licenses</summary><div id="sources-text" class="sources"></div></details>
+      <details id="about-app"><summary>About this app</summary>
+        <p>NE Nature Pro is an independent project, free and for non-commercial use only. iNaturalist, Kew, Pl@ntNet, the CDC, the American Red Cross and the other sources named here didn&rsquo;t make, check or endorse it.</p>
+        <p id="object-text">Is your photo or text in here, and you want the credit changed or the item removed? Open an issue on the app&rsquo;s GitHub page.</p>
+        <p id="version-text" class="count"></p>
+        <div class="pair"><button id="btn-sw-update" class="btn small" type="button">Check for update</button><button id="btn-qa" class="btn small" type="button">Test recognition</button></div>
+        <div id="qa-box" class="qa" role="status" hidden></div>
+      </details>
+    </div>
   </dialog>
 
-  <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-btn" type="button" hidden></button></div>
-  <canvas id="preprocess-canvas" width="224" height="224" hidden></canvas>
-  <script src="./vendor/ort.wasm.min.js"></script>
-  <script src="./safety.js"></script>
-  <script src="./core.js"></script>
-  <script src="./app.js"></script>
+  <dialog id="zoom-box" class="zoom-box" aria-labelledby="zoom-name">
+    <div class="zoom-head"><div><h2 id="zoom-name"></h2><p id="zoom-at" role="status"></p></div><button class="icon-btn" data-close type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="zoom-scroll" id="zoom-scroll"><img id="zoom-img" alt=""></div>
+    <div class="zoom-foot"><button id="zoom-prev" class="icon-btn" type="button" aria-label="Previous photo"><svg><use href="#i-back"/></svg></button><p id="zoom-credit"></p><button id="zoom-next" class="icon-btn" type="button" aria-label="Next photo"><svg><use href="#i-next"/></svg></button></div>
+  </dialog>
+
+  <p id="live" class="sr" role="status"></p>
+  <script src="./core5.js"></script>
+  <script src="./app5.js"></script>
 </body>
 </html>

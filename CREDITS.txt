@@ -1,3 +1,176 @@
-Species photos and names: iNaturalist contributors. Models trained on iNaturalist 2021 and Pl@ntNet-300K.
-Self-test photos: dennisminsky; Jody Allair.
-Typeface: Overpass (SIL Open Font License).
+NE Nature Pro: credits
+
+The app is free and for non-commercial use only. LICENSE.txt says which licence covers which part.
+NE Nature Pro is an independent project. iNaturalist, Kew, Pl@ntNet, the CDC, the American Red Cross and the other sources named here didn't make, check or endorse it.
+Your photo or text is in here and you want the credit changed or the item removed? Open an issue in the GitHub repository that this app comes from.
+
+Recognition: the v4 models, trained on iNaturalist 2021 and Pl@ntNet-300K photos, by their contributors.
+
+Reference photos: each one shows its photographer and licence beside it in the app. They were cropped and made smaller. Photos under CC BY-SA keep that licence.
+Species descriptions from Wikipedia were shortened and rearranged; some sentences were left out. That text stays under CC BY-SA 4.0. Each page names and links the article version it came from.
+Survival guide: written for this app in its own words; each page lists its sources. Drawings made for this app.
+Icons and app badge: drawn for this app.
+
+Sources
+World Checklist of Vascular Plants, version 16 (Govaerts R, ed., 2026), Royal Botanic Gardens, Kew. Reworded. CC BY 3.0. https://datahub.io/commons/wcvp (licence: https://creativecommons.org/licenses/by/3.0/)
+USDA PLANTS Database, Natural Resources Conservation Service. Public domain (CC0). https://plants.sc.egov.usda.gov/ (licence: https://creativecommons.org/publicdomain/zero/1.0/)
+Wikidata. CC0 1.0. https://www.wikidata.org/ (licence: https://creativecommons.org/publicdomain/zero/1.0/)
+Wikipedia contributors. Shortened and rearranged; some sentences left out. CC BY-SA 4.0. https://en.wikipedia.org/ (licence: https://creativecommons.org/licenses/by-sa/4.0/)
+iNaturalist Open Data, photo records counted for this app. Each photo's own licence. https://github.com/inaturalist/inaturalist-open-data
+Everyday names: iNaturalist, by its community. iNaturalist terms, non-commercial use. https://www.inaturalist.org/ (licence: https://www.inaturalist.org/terms)
+Everyday names: regional plant lists (fqadata 1.1.1), U.S. Army Engineer Research and Development Center. CC0. https://github.com/EcoModTeam/fqadata (licence: https://creativecommons.org/publicdomain/zero/1.0/)
+Map: U.S. Geological Survey, National Geospatial Program. Public domain. https://www.usgs.gov/programs/national-geospatial-program (licence: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+Map and range outline: made with Natural Earth. Public domain. https://www.naturalearthdata.com/ (licence: https://www.naturalearthdata.com/about/terms-of-use/)
+ONNX Runtime Web 1.22.0, Microsoft Corporation. Includes third-party code; notices in vendor/ort-ThirdPartyNotices.txt. MIT. https://github.com/microsoft/onnxruntime (licence: https://github.com/microsoft/onnxruntime/blob/main/LICENSE)
+Overpass typeface, The Overpass Project Authors. SIL Open Font License 1.1. https://github.com/RedHatOfficial/Overpass (licence: https://openfontlicense.org/)
+
+Lookalike tables: written for this app in its own words, checked against these pages
+University of Minnesota Extension, poison hemlock. https://extension.umn.edu/identify-invasive-species/poison-hemlock
+Cornell Weed Identification, poison hemlock. https://blogs.cornell.edu/weedid/poison-hemlock
+University of Illinois Extension. https://extension.illinois.edu/blogs/good-growing/2024-05-31-identifying-danger-toxic-plants-look-carrots
+King County, poison hemlock. https://kingcounty.gov/en/legacy/services/environment/animals-and-plants/noxious-weeds/weed-identification/poison-hemlock.aspx
+New York DEC, giant hogweed look-alikes. https://dec.ny.gov/sites/default/files/2026-08/gianthogweedlooklikefactsheet.pdf
+Connecticut Agricultural Experiment Station, spotted water hemlock. https://portal.ct.gov/-/media/caes/documents/publications/fact_sheets/valley_laboratory/spotted-water-hemlock.pdf
+USDA ARS, water hemlock. https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/water-hemlock-cicuta-douglasii/
+Manitoba Agriculture, water hemlock and water parsnip. https://prodtracs.gov.mb.ca/agriculture/crops/seasonal-reports/pubs/water-hemlock-vs-water-parsnip.pdf
+Minnesota Wildflowers, water parsnip. https://minnesotawildflowers.info/flower/water-parsnip
+Go Botany, water parsnip. https://gobotany.nativeplanttrust.org/species/sium/suave
+Missouri Department of Conservation, common elderberry. https://mdc.mo.gov/discover-nature/field-guide/common-elderberry
+UMass Extension, purplestem angelica. https://www.umass.edu/agriculture-food-environment/landscape/publications-resources/weed-identification/purplestem-angelica--angelica-atropurpurea
+Go Botany, purple-stemmed angelica. https://gobotany.nativeplanttrust.org/species/angelica/atropurpurea/
+Ohio State University Extension, parsley family. https://ohioline.osu.edu/factsheet/anr-102
+Penn State Extension, wild chervil. https://extension.psu.edu/is-it-poison-hemlock-or-wild-chervil
+Missouri Department of Conservation, yarrow. https://mdc.mo.gov/discover-nature/field-guide/common-yarrow-common-milfoil
+New York DEC, harmful plants. https://dec.ny.gov/nature/animals-fish-plants/plants/harmful-plants
+South Dakota State University Extension. https://extension.sdstate.edu/plant-look-alikes-whats-difference-between-golden-alexander-and-wild-parsnip
+Vermont Department of Health, false hellebore. https://healthvermont.gov/media/news-room/news-release-health-officials-warn-vermonters-about-false-hellebore
+Penn State Extension, ramps. https://extension.psu.edu/ramps-allium-tricoccum
+Northern New England Poison Center, false hellebore. https://www.nnepc.org/regional-news/nnepc-sees-uptick-in-false-hellebore-poisonings
+Tox Info Suisse, wild garlic look-alikes. https://www.toxinfo.ch/wild_garlics_toxic_lookalikes
+Missouri Department of Conservation, moonseed. https://mdc.mo.gov/discover-nature/field-guide/common-moonseed
+NC State Extension, moonseed. https://plants.ces.ncsu.edu/plants/menispermum-canadense/
+University of Maryland Extension, poison ivy. https://extension.umd.edu/resource/how-identify-poison-ivy
+Brandywine Conservancy, poison ivy. https://www.brandywine.org/node/2244
+Maine Forest Service, hemlock identification. https://www.maine.gov/dacf/mfs/forest_health/invasive_threats/hemlock_id.htm
+Purdue Plant Diagnostic Lab, hemlock and yew. https://ag.purdue.edu/department/btny/ppdl/potw-dept-folder/2022/hemlock-yew.html
+Michigan Tech, flat-needled trees. https://uptreeid.forest.mtu.edu/Species/flatneedles.htm
+NC State Extension, Canada yew. https://plants.ces.ncsu.edu/plants/all/taxus-canadensis/
+Oregon State University, Japanese yew. https://landscapeplants.oregonstate.edu/plants/taxus-cuspidata
+NC State Extension, Japanese yew. https://plants.ces.ncsu.edu/plants/taxus-cuspidata
+NC State Extension, yew. https://plants.ces.ncsu.edu/plants/all/taxus/
+Woodland Trust, foxglove. https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/foxglove/
+Practical Self Reliance, comfrey. https://practicalselfreliance.com/comfrey-symphytum-sp/
+Tokyo Metropolitan Government, foxglove. https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/eng/dokusou/06.html
+Missouri Department of Conservation, destroying angel. https://mdc.mo.gov/discover-nature/field-guide/destroying-angel
+Cornell Mushroom Blog, the destroying angel. https://blog.mycology.cornell.edu/2006/11/28/the-destroying-angel
+First Nature, destroying angel. https://first-nature.com/fungi/amanita-virosa.php
+UBC Beaty Museum, death cap. https://explore.beatymuseum.ubc.ca/mushroomsup/A_phalloides.html
+UBC Beaty Museum, white dapperling. https://explore.beatymuseum.ubc.ca/mushroomsup/L_leucothites.html
+Missouri Department of Conservation, giant puffball. https://mdc.mo.gov/discover-nature/field-guide/giant-puffball
+Missouri Department of Conservation, gem-studded puffball. https://mdc.mo.gov/discover-nature/field-guide/gem-studded-puffball
+UBC Beaty Museum, deadly galerina. https://explore.beatymuseum.ubc.ca/mushroomsup/G_marginata.html
+Missouri Department of Conservation, deadly galerina. https://mdc.mo.gov/discover-nature/field-guide/deadly-galerina
+NC State Extension, deadly galerina. https://plants.ces.ncsu.edu/plants/galerina-marginata
+First Nature, sheathed woodtuft. https://www.first-nature.com/fungi/kuehneromyces-mutabilis.php
+Wikipedia, brick cap. https://en.wikipedia.org/wiki/Hypholoma_lateritium
+UBC Beaty Museum, sulphur tuft. https://explore.beatymuseum.ubc.ca/mushroomsup/H_fasciculare.html
+Missouri Department of Conservation, jack-o'-lantern. https://mdc.mo.gov/discover-nature/field-guide/jack-o-lantern
+Missouri Department of Conservation, smooth chanterelle. https://mdc.mo.gov/discover-nature/field-guide/smooth-chanterelle
+UBC Beaty Museum, false chanterelle. https://explore.beatymuseum.ubc.ca/mushroomsup/H_aurantiaca.html
+First Nature, deadly webcap. https://first-nature.com/fungi/cortinarius-rubellus.php
+Missouri Department of Conservation, green-spored lepiota. https://mdc.mo.gov/discover-nature/field-guide/green-spored-lepiota
+Missouri Department of Conservation, parasol. https://mdc.mo.gov/discover-nature/field-guide/parasol
+First Nature, shaggy parasol. https://www.first-nature.com/fungi/chlorophyllum-rhacodes.php
+Michigan DNR, morel identification. https://www.michigan.gov/dnr/things-to-do/morels/morel-identification
+UBC Beaty Museum, false morel. https://explore.beatymuseum.ubc.ca/mushroomsup/G_esculenta.html
+Missouri Department of Conservation, common earthball. https://mdc.mo.gov/discover-nature/field-guide/pigskin-puffball-common-earthball
+Missouri Department of Conservation, pokeweed. https://mdc.mo.gov/discover-nature/field-guide/pokeweed
+University of New Hampshire Extension, poison sumac. https://extension.unh.edu/blog/beware-poison-sumac-rhus-vernix
+US Forest Service, staghorn sumac. https://www.fs.usda.gov/wildflowers/plant-of-the-week/rhus_typhina.shtml
+Penn State Extension, sumacs. https://extension.psu.edu/spectacular-sumacs
+Missouri Department of Conservation, winged sumac. https://mdc.mo.gov/discover-nature/field-guide/winged-sumac
+Missouri Department of Conservation, white snakeroot. https://mdc.mo.gov/discover-nature/field-guide/white-snakeroot
+UMass Extension, boneset. https://www.umass.edu/agriculture-food-environment/landscape/publications-resources/weed-identification/boneset--eupatorium-perfoliatum
+Wisconsin Horticulture, baneberry. https://hort.extension.wisc.edu/articles/baneberry-actaea-spp/
+Missouri Department of Conservation, doll's eyes. https://mdc.mo.gov/discover-nature/field-guide/white-baneberry-dolls-eyes
+Penn State Extension, buckthorn. https://extension.psu.edu/buckthorn-accurate-identification
+Penn State Extension, Oriental bittersweet. https://extension.psu.edu/oriental-bittersweet-accurate-identification
+Poison Control, daffodils. https://poison.org/articles/daffodils
+Queensland Poisons Information Centre, daffodils. https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/daffodils-narcissus
+NC State Extension, wild onion. https://plants.ces.ncsu.edu/plants/allium-canadense/common-name/wild-onion/
+USDA ARS, larkspur. https://www.ars.usda.gov/Services/docs.htm?docid=9943
+Utah Poison Control, western monkshood. https://poisoncontrol.utah.edu/plant-guide/western-monkshood
+NC State Extension, Datura and Brugmansia. https://craven.ces.ncsu.edu/2018/08/datura-vs-brugmansia
+NC State Extension, jimsonweed. https://plants.ces.ncsu.edu/plants/datura-stramonium/
+UMass Extension, spotted water hemlock. https://www.umass.edu/agriculture-food-environment/landscape/publications-resources/weed-identification/spotted-water-hemlock--cicuta-maculata
+University of Minnesota Extension, wild parsnip. https://extension.umn.edu/identify-invasive-species/wild-parsnip
+CDC, water hemlock poisoning in Maine, 1992. https://cdc.gov/mmwr/preview/mmwrhtml/00026056.htm
+USDA ARS, poison hemlock. https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/poison-hemlock-conium-maculatum/
+Identify That Plant, false hellebore and skunk cabbage. https://identifythatplant.com/a-skunk-cabbage-looks-similar/
+Lake Champlain Committee, early spring wetland greens. https://www.lakechamplaincommittee.org/learn/news/item/nature-note-early-spring-wetland-greens
+Minnesota Wildflowers, Canada mayflower. https://minnesotawildflowers.info/flower/canada-mayflower
+Invasive Species Centre, lily-of-the-valley. https://www.invasivespeciescentre.ca/?p=43110
+The Daily Herald, camas and death camas. https://www.heraldnet.com/life/sampling-camas-in-the-wild-ensure-its-not-the-toxic-type/
+Utah Poison Control, death camas. https://poisoncontrol.utah.edu/plant-guide/death-camus
+USDA Plant Guide, common camas. https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_caquq.pdf
+Wisconsin Horticulture, autumn crocus. https://hort.extension.wisc.edu/artcles/autumn-crocus-colchicum-spp
+NC State Extension, plum yew. https://plants.ces.ncsu.edu/plants/cephalotaxus-harringtonia
+Michigan State University Extension E2777. https://sanweb.lib.msu.edu/DMC/extension_publications/e2777/E2777-2002.PDF
+Wikipedia, Amanita jacksonii. https://en.wikipedia.org/wiki/Amanita_jacksonii
+First Nature, Volvopluteus gloiocephalus. https://www.first-nature.com/fungi/volvopluteus-gloiocephalus.php
+Missouri Department of Conservation, blewit. https://mdc.mo.gov/discover-nature/field-guide/blewit
+Missouri Department of Conservation, silvery-violet cort. https://mdc.mo.gov/discover-nature/field-guide/silvery-violet-cort
+UBC Beaty Museum, angel wings. https://explore.beatymuseum.ubc.ca/mushroomsup/P_porrigens.html
+UBC Beaty Museum, oyster mushrooms. https://explore.beatymuseum.ubc.ca/mushroomsup/P_pulmonarius.html
+Blue Ridge Poison Center, mushrooms. https://med.virginia.edu/brpc/wp-content/uploads/sites/274/2025/12/final-draft-reviewed-11-19-final.pdf
+Wikipedia, Psilocybe ovoideocystidiata. https://en.wikipedia.org/wiki/Psilocybe_ovoideocystidiata
+Minnesota Wildflowers, wild sarsaparilla. https://minnesotawildflowers.info/flower/wild-sarsaparilla
+Wikipedia, Aralia nudicaulis. https://en.wikipedia.org/wiki/Aralia_nudicaulis
+Mississippi State University Extension, purslane. https://extension.msstate.edu/publications/forgotten-foods-common-purslane
+University of Maine Extension, fiddleheads. https://extension.umaine.edu/publications/4198e/
+CDC, ostrich fern poisoning, 1994. https://www.cdc.gov/mmwr/preview/mmwrhtml/00032588.htm
+ANSES, horse chestnuts and sweet chestnuts. https://www.anses.fr/en/news/how-avoid-confusing-horse-chestnuts-sweet-chestnuts
+Merck Veterinary Manual, when mushroom poisoning starts. https://www.merckvetmanual.com/multimedia/table/poisonous-mushrooms-onset-of-action-and-organs-targeted
+Missouri Department of Conservation, little brown mushrooms. https://mdc.mo.gov/discover-nature/field-guide/little-brown-mushrooms
+North American Mycological Association. https://namyco.org/interests/toxicology/mushroom-poisoning-syndromes/
+Fungus Fact Friday, the genus Cortinarius. https://fungusfactfriday.com/?p=1224
+UBC Beaty Museum, deadly parasol. https://explore.beatymuseum.ubc.ca/mushroomsup/L_subincarnata.html
+First Nature, Inocybe. https://www.first-nature.com/fungi/inocybe-pusio.php
+Wikipedia, fool's funnel. https://en.wikipedia.org/wiki/Clitocybe_rivulosa
+Wikipedia, ivory funnel. https://en.wikipedia.org/wiki/Clitocybe_dealbata
+Fungus Fact Friday, the genus Russula. https://fungusfactfriday.com/?p=975
+Wikipedia, milkcaps. https://en.wikipedia.org/wiki/Lactarius
+Tom Volk, University of Wisconsin-La Crosse, Armillaria. https://botit.botany.wisc.edu/toms_fungi/arm.html
+Tricholoma equestre poisonings in Lithuania (PMC). https://pmc.ncbi.nlm.nih.gov/articles/PMC5287993
+NAMA, summary of poisoning reports 2006 to 2017. https://namyco.org/wp-content/uploads/2023/08/2006-2017_Summary_of_Mushroom_Poisoning_Reports.pdf
+First Nature, Mycena pura. https://www.first-nature.com/fungi/mycena-pura.php
+iNaturalist records near New England: how often a record gets a species. https://www.inaturalist.org/
+Go Botany, key to violets. https://gobotany.nativeplanttrust.org/dkey/viola/
+Go Botany, key to sedges. https://gobotany.nativeplanttrust.org/dkey/carex/
+Go Botany, key to hawthorns. https://gobotany.nativeplanttrust.org/dkey/crataegus/
+Go Botany, key to shadbushes. https://gobotany.nativeplanttrust.org/dkey/amelanchier/
+Go Botany, key to willows. https://gobotany.nativeplanttrust.org/dkey/salix/
+CDC, morel outbreak in Montana, 2023. https://www.cdc.gov/mmwr/volumes/73/wr/mm7310a1.htm
+Death camas poisoning case report (PMC). https://pmc.ncbi.nlm.nih.gov/articles/PMC3550413/
+Wikipedia, Hypomyces. https://en.wikipedia.org/wiki/Hypomyces
+Wikipedia, Hypomyces hyalinus. https://en.wikipedia.org/wiki/Hypomyces_hyalinus
+MIT bolete pages, Boletus sensibilis. https://people.csail.mit.edu/bkph/Boletes/pages/Boletus_sensibilis.html
+MIT bolete pages, Boletus subvelutipes. https://people.csail.mit.edu/bkph/Boletes/pages/Boletus_subvelutipes.html
+NAMA, Boletus huronensis. https://namyco.org/?p=1919
+
+ONNX Runtime
+MIT License. Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Recognition
+Recognition model (v4): photos of the iNaturalist 2021 competition, by iNaturalist contributors. Each photo's own licence, non-commercial use. https://github.com/visipedia/inat_comp/tree/master/2021 (licence: https://www.inaturalist.org/terms)
+Recognition model (v4, worldwide plants): Pl@ntNet-300K, photos by Pl@ntNet contributors; Garcin C and others, 2021. CC BY-SA 2.0 (the Zenodo record says CC BY 4.0). https://zenodo.org/records/5645731 (licence: https://creativecommons.org/licenses/by-sa/2.0/)
+
+Test photos
+Self-test photo (model/qa_v4_northeast.jpg): Parker Hopkins, no rights reserved (CC0), iNaturalist 34141640.
+Self-test photo (model/qa_v4_worldwide.jpg): Jon Lee, no rights reserved (CC0), iNaturalist 36761165.
